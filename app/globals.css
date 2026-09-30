@@ -141,17 +141,6 @@ a:hover .arrow, button:hover .arrow { transform: translate(3px,-3px); }
 .stat strong { font-family: var(--font-display); font-size: clamp(3.3rem, 5vw, 5.25rem); font-weight: var(--weight-heading); letter-spacing: -.045em; display: block; }
 .stat span { display: block; text-transform: uppercase; letter-spacing: .1em; font-size: .76rem; font-weight: var(--weight-label); color: var(--muted); }
 
-.testimonials-section { background: var(--dark); color: var(--white); padding: 160px 0; }
-.testimonial-layout { display: grid; grid-template-columns: 25% 1fr; gap: 8%; }
-.testimonial-layout > h2 { font-family: var(--font-display); font-size: clamp(2.25rem, 3.2vw, 3.8rem); font-weight: var(--weight-heading); line-height: .96; letter-spacing: -.04em; text-transform: uppercase; margin: 0; }
-.quote-wrap blockquote { margin: 0; font-family: var(--font-display); font-size: clamp(2.45rem, 3.8vw, 4.25rem); line-height: 1.14; font-weight: var(--weight-label); letter-spacing: -.025em; min-height: 400px; }
-.quote-wrap blockquote > span { color: var(--champagne); display: block; font-size: 1.5em; line-height: .45; }
-.quote-wrap blockquote footer { font-family: var(--font-sans); font-size: .82rem; font-weight: var(--weight-label); letter-spacing: .11em; text-transform: uppercase; margin-top: 60px; }
-.quote-wrap blockquote footer small { display: block; color: rgba(255,255,255,.58); font-size: .72rem; margin: 10px 0 0; }
-.testimonial-controls { display: flex; justify-content: flex-end; gap: 10px; }
-.testimonial-controls button { width: 58px; height: 58px; border: 2px solid rgba(255,255,255,.38); border-radius: 50%; background: transparent; font-size: 1.1rem; transition: background .3s, color .3s; cursor: pointer; }
-.testimonial-controls button:hover { background: var(--white); color: var(--ink); }
-
 .journal-section { padding: 180px 0; }
 .journal-head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 90px; }
 .journal-head h2 { margin: 0; }
@@ -229,7 +218,6 @@ a:hover .arrow, button:hover .arrow { transform: translate(3px,-3px); }
   .display { font-size: clamp(2.75rem, 10.8vw, 4rem); line-height: .96; }
   .lede { margin: 40px 0 60px; font-size: 1.3rem; }
   .intro-media { width: 100%; height: 125vw; }
-  .testimonials-section { padding: 110px 0; }
   .property-heading { display: block; margin-bottom: 65px; }
   .property-heading .display { font-size: clamp(2.75rem, 10.8vw, 4rem); }
   .property-heading > p { margin-top: 40px; }
@@ -242,8 +230,6 @@ a:hover .arrow, button:hover .arrow { transform: translate(3px,-3px); }
   .stats { grid-template-columns: 1fr 1fr; margin-top: 80px; }
   .stat { border-bottom: 1px solid var(--line); padding: 25px 15px 25px 0 !important; }
   .stat:nth-child(even) { padding-left: 20px !important; }
-  .testimonial-layout { grid-template-columns: 1fr; gap: 65px; }
-  .quote-wrap blockquote { min-height: 360px; font-size: 2.5rem; }
   .journal-head { display: block; }
   .journal-head > a { display: inline-block; margin-top: 35px; }
   .journal-grid { grid-template-columns: 1fr; gap: 70px; }

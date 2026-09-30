@@ -9,9 +9,10 @@ import { FormEvent, MouseEvent as ReactMouseEvent, useEffect, useRef, useState }
 import VariableFontHoverByLetter from "./fancy/text/variable-font-hover-by-letter";
 import { AdvisoryStack, ArchitectureChoreography, ClientsPanel, DecisionSplit, DevelopmentCompare } from "./EditorialInteractions";
 import { ArrowIcon } from "./ArrowIcon";
-import { journal, properties, testimonials } from "./siteData";
+import { journal, properties } from "./siteData";
 import ProjectsCylinder from "./ProjectsCylinder";
 import { SmoothCursor } from "./ui/smooth-cursor";
+import TestimonialRiff from "./TestimonialRiff";
 
 function Logo({ light = false, full = false }: { light?: boolean; full?: boolean }) {
   return <a href="#top" className={`logo ${light ? "light" : ""} ${full ? "logo-full" : "logo-compact"}`} aria-label="FourPoints Realty home">
@@ -57,7 +58,6 @@ function Preloader() {
 
 export default function HomeExperience() {
   const root = useRef<HTMLDivElement>(null);
-  const [testimonial, setTestimonial] = useState(0);
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
@@ -152,12 +152,7 @@ export default function HomeExperience() {
 
       <DecisionSplit />
 
-      <section className="testimonials-section">
-        <div className="shell testimonial-layout"><h2>What our<br />clients say.</h2><div className="quote-wrap">
-          <AnimatePresence mode="wait"><motion.blockquote key={testimonial} initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: .55 }}><span>“</span>{testimonials[testimonial].quote}<footer>{testimonials[testimonial].name}<small>{testimonials[testimonial].city}</small></footer></motion.blockquote></AnimatePresence>
-          <div className="testimonial-controls"><button onClick={() => setTestimonial((testimonial + 2) % 3)} aria-label="Previous testimonial">←</button><button onClick={() => setTestimonial((testimonial + 1) % 3)} aria-label="Next testimonial">→</button></div>
-        </div></div>
-      </section>
+      <TestimonialRiff />
 
       <section className="journal-section shell" id="journal"><div className="journal-head reveal"><div><h2 className="display">From the journal:<br /><span className="heading-accent">notes on considered living.</span></h2></div><a href="#journal">View all stories <Arrow /></a></div>
         <div className="journal-grid">{journal.map((item) => <article className="journal-card" key={item.title}><a href="#journal"><div className="journal-image image-reveal" data-cursor="VIEW"><Image src={item.image} alt="" fill sizes="(max-width: 768px) 100vw, 33vw" /></div><div className="journal-meta"><span>{item.tag}</span><span>{item.read}</span></div><h3>{item.title}</h3><span className="read-more">Read story <Arrow /></span></a></article>)}</div>

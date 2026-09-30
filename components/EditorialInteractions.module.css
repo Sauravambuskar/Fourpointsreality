@@ -469,6 +469,12 @@
   .stackItem {
     height: 78vh;
     min-height: 640px;
+    position: sticky;
+    top: 0;
+  }
+
+  .stackDeck {
+    overflow: visible;
   }
 
   .stackCard {
