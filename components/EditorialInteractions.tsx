@@ -2,9 +2,10 @@
 
 import Image from "next/image";
 import { ArrowIcon } from "@/components/ArrowIcon";
+import StackingCards, { StackingCardItem } from "@/components/fancy/blocks/stacking-cards";
 import { ScrollChoreography } from "@/components/ui/scroll-choreography";
 import { ScrollSplitCard } from "@/components/ui/scroll-split-card";
-import { StackflowCards } from "@/components/ui/stackflow-cards";
+import { SplitImageCompare } from "@/components/ui/split-image-compare";
 import styles from "./EditorialInteractions.module.css";
 
 type DecisionIconKind = "architecture" | "location" | "value";
@@ -113,20 +114,27 @@ export function AdvisoryStack() {
         <p>Five connected capabilities spanning plotting, development, construction and commercial leasing.</p>
       </div>
 
-      <StackflowCards className={styles.stackDeck}>
-        {advisoryCards.map((card) => (
-          <article className={`${styles.stackCard} ${styles[card.tone]}`} key={card.title}>
-            <div className={styles.stackCopy}>
-              <h3>{card.title}</h3>
-              <p>{card.text}</p>
-              <a href="#contact">Start a conversation <ArrowIcon /></a>
-            </div>
-            <div className={styles.stackImage}>
-              <Image src={card.image} alt={card.alt} fill sizes="(max-width: 767px) 100vw, 48vw" />
-            </div>
-          </article>
+      <StackingCards totalCards={advisoryCards.length} scaleMultiplier={0.018} className={styles.stackDeck}>
+        {advisoryCards.map((card, index) => (
+          <StackingCardItem
+            index={index}
+            topPosition={`${72 + index * 14}px`}
+            className={styles.stackItem}
+            key={card.title}
+          >
+            <article className={`${styles.stackCard} ${styles[card.tone]}`}>
+              <div className={styles.stackCopy}>
+                <h3>{card.title}</h3>
+                <p>{card.text}</p>
+                <a href="#contact">Start a conversation <ArrowIcon /></a>
+              </div>
+              <div className={styles.stackImage}>
+                <Image src={card.image} alt={card.alt} fill sizes="(max-width: 767px) 100vw, 48vw" />
+              </div>
+            </article>
+          </StackingCardItem>
         ))}
-      </StackflowCards>
+      </StackingCards>
     </section>
   );
 }
@@ -191,6 +199,53 @@ export function ArchitectureChoreography() {
           </div>
         </div>
       </ScrollChoreography>
+    </section>
+  );
+}
+
+export function DevelopmentCompare() {
+  return (
+    <section className={styles.compareSection} aria-labelledby="development-compare-title" data-native-cursor>
+      <div className={styles.compareInner}>
+        <div className={styles.compareHeading}>
+          <p>Before / After</p>
+          <div>
+            <h2 id="development-compare-title">From unfinished<br /><span>to unforgettable.</span></h2>
+            <p>Thoughtful planning turns a raw shell into a place with warmth, function and character. Drag each divider to explore the transformation.</p>
+          </div>
+        </div>
+
+        <div className={styles.compareGrid}>
+          <div className={styles.compareFrameMain}>
+            <SplitImageCompare
+              beforeImage="/images/compare/living-before.png"
+              afterImage="/images/compare/living-after.png"
+              beforeAlt="Unfinished open-plan living room before interior development"
+              afterAlt="Completed warm open-plan living and dining room"
+              beforeLabel="Before"
+              afterLabel="After"
+              initial={58}
+            />
+          </div>
+          <div className={styles.compareFrameSecondary}>
+            <SplitImageCompare
+              beforeImage="/images/compare/reading-before.png"
+              afterImage="/images/compare/reading-after.png"
+              beforeAlt="Unfinished room before interior development"
+              afterAlt="Completed reading room with illuminated shelving and warm finishes"
+              beforeLabel="Before"
+              afterLabel="After"
+              direction="vertical"
+              initial={48}
+            />
+          </div>
+        </div>
+
+        <div className={styles.compareFooter}>
+          <span>Drag to reveal</span>
+          <p>Every detail is considered, from spatial planning and material choices to light, comfort and everyday use.</p>
+        </div>
+      </div>
     </section>
   );
 }

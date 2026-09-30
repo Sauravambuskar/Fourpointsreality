@@ -7,7 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { FormEvent, MouseEvent as ReactMouseEvent, useEffect, useRef, useState } from "react";
 import VariableFontHoverByLetter from "./fancy/text/variable-font-hover-by-letter";
-import { AdvisoryStack, ArchitectureChoreography, ClientsPanel, DecisionSplit } from "./EditorialInteractions";
+import { AdvisoryStack, ArchitectureChoreography, ClientsPanel, DecisionSplit, DevelopmentCompare } from "./EditorialInteractions";
 import { ArrowIcon } from "./ArrowIcon";
 import { journal, properties, testimonials } from "./siteData";
 import ProjectsCylinder from "./ProjectsCylinder";
@@ -140,6 +140,8 @@ export default function HomeExperience() {
       <ProjectsCylinder />
 
       <ArchitectureChoreography />
+
+      <DevelopmentCompare />
 
       <section className="about-section shell" id="about">
         <div className="about-grid"><div><h2 className="display reveal">FourPoints expertise.<br /><span className="heading-accent">Local knowledge and thoughtful advice.</span></h2></div><div className="about-copy reveal"><p>Based in Pune, FourPoints Realty combines local market knowledge with a modern approach to property discovery, advisory and investment.</p><p>We listen closely, research deeply and recommend only what we would stand behind ourselves.</p></div></div>

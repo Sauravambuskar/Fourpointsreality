@@ -128,6 +128,11 @@ export function SmoothCursor({
     const moveCursor = (event: PointerEvent) => {
       if (!isTrackablePointer(event.pointerType)) return;
 
+      if (event.target instanceof Element && event.target.closest("[data-native-cursor]")) {
+        setIsVisible(false);
+        return;
+      }
+
       setIsVisible(true);
       const currentPosition = { x: event.clientX, y: event.clientY };
       const currentTime = Date.now();

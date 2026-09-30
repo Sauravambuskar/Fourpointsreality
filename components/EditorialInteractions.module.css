@@ -43,6 +43,12 @@
 .stackDeck {
   width: min(100%, 1440px);
   margin: 0 auto;
+  padding-bottom: 10vh;
+}
+
+.stackItem {
+  height: 82vh;
+  min-height: 650px;
 }
 
 .stackCard {
@@ -289,6 +295,91 @@
   color: rgba(255, 255, 255, 0.82);
 }
 
+.compareSection {
+  padding: clamp(110px, 11vw, 170px) 4vw;
+  color: var(--ink);
+  background: var(--cream-2);
+}
+
+.compareInner {
+  width: min(100%, 1440px);
+  margin: 0 auto;
+}
+
+.compareHeading {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.32fr) 1fr;
+  gap: 70px;
+  align-items: start;
+  margin-bottom: clamp(58px, 7vw, 95px);
+}
+
+.compareHeading > p {
+  margin: 11px 0 0;
+  color: var(--champagne);
+  font-size: 0.72rem;
+  font-weight: var(--weight-label);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.compareHeading h2 {
+  margin: 0;
+  font-size: clamp(3.1rem, 5vw, 5.75rem);
+  font-weight: var(--weight-heading);
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.compareHeading h2 span {
+  color: var(--champagne);
+}
+
+.compareHeading div > p {
+  max-width: 660px;
+  margin: 34px 0 0;
+  color: var(--muted);
+  font-size: 1.08rem;
+  line-height: 1.72;
+}
+
+.compareGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.85fr);
+  gap: 24px;
+  height: min(64vw, 760px);
+  min-height: 570px;
+}
+
+.compareFrameMain,
+.compareFrameSecondary {
+  min-width: 0;
+  min-height: 0;
+}
+
+.compareFooter {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.32fr) 1fr;
+  gap: 70px;
+  padding-top: 22px;
+}
+
+.compareFooter span {
+  color: var(--champagne);
+  font-size: 0.68rem;
+  font-weight: var(--weight-label);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.compareFooter p {
+  max-width: 620px;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
 .splitSection {
   padding-top: clamp(110px, 11vw, 170px);
   color: var(--white);
@@ -352,6 +443,12 @@
   .clientName:nth-child(-n + 2) {
     border-bottom: 1px solid rgba(255, 255, 255, 0.22);
   }
+
+  .compareHeading,
+  .compareFooter {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
 }
 
 @media (max-width: 767px) {
@@ -369,9 +466,14 @@
     font-size: clamp(2.75rem, 10.8vw, 4rem);
   }
 
+  .stackItem {
+    height: 78vh;
+    min-height: 640px;
+  }
+
   .stackCard {
-    height: auto;
-    min-height: 620px;
+    height: 64vh;
+    min-height: 550px;
     grid-template-columns: 1fr;
     grid-template-rows: 1fr 0.86fr;
     border-radius: 16px;
@@ -392,6 +494,36 @@
 
   .stackCopy a {
     margin-top: 24px;
+  }
+
+  .compareSection {
+    padding: 90px 18px;
+  }
+
+  .compareHeading h2 {
+    font-size: clamp(2.65rem, 10.8vw, 4rem);
+  }
+
+  .compareHeading div > p {
+    margin-top: 25px;
+  }
+
+  .compareGrid {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 0;
+  }
+
+  .compareFrameMain {
+    height: 78vw;
+    min-height: 390px;
+    max-height: 620px;
+  }
+
+  .compareFrameSecondary {
+    height: 128vw;
+    min-height: 560px;
+    max-height: 760px;
   }
 
   .clientsSection {
@@ -521,6 +653,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .stackItem {
+    height: auto;
+    min-height: 0;
+    margin-bottom: 24px;
+  }
+
   .stackCard {
     min-height: 620px;
   }

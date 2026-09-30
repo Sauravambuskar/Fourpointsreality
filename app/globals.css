@@ -32,6 +32,10 @@
 * { box-sizing: border-box; }
 html.has-smooth-cursor,
 html.has-smooth-cursor * { cursor: none !important; }
+html.has-smooth-cursor [data-native-cursor],
+html.has-smooth-cursor [data-native-cursor] * { cursor: auto !important; }
+html.has-smooth-cursor [data-native-cursor] [role="slider"][data-compare-direction="horizontal"] { cursor: ew-resize !important; }
+html.has-smooth-cursor [data-native-cursor] [role="slider"][data-compare-direction="vertical"] { cursor: ns-resize !important; }
 html { scroll-behavior: smooth; background: var(--cream); }
 html.is-loading,
 html.is-loading body { overflow: hidden; }
