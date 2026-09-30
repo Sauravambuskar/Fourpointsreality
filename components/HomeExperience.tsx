@@ -7,10 +7,11 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { FormEvent, MouseEvent as ReactMouseEvent, useEffect, useRef, useState } from "react";
 import VariableFontHoverByLetter from "./fancy/text/variable-font-hover-by-letter";
-import { AdvisoryStack, ArchitectureChoreography, DecisionSplit } from "./EditorialInteractions";
+import { AdvisoryStack, ArchitectureChoreography, ClientsPanel, DecisionSplit } from "./EditorialInteractions";
 import { ArrowIcon } from "./ArrowIcon";
 import { journal, properties, testimonials } from "./siteData";
 import ProjectsCylinder from "./ProjectsCylinder";
+import { SmoothCursor } from "./ui/smooth-cursor";
 
 function Logo({ light = false, full = false }: { light?: boolean; full?: boolean }) {
   return <a href="#top" className={`logo ${light ? "light" : ""} ${full ? "logo-full" : "logo-compact"}`} aria-label="FourPoints Realty home">
@@ -104,7 +105,7 @@ export default function HomeExperience() {
   const submit = (event: FormEvent) => { event.preventDefault(); setSubmitted(true); };
 
   return <div ref={root} id="top">
-    <Preloader /><Header />
+    <SmoothCursor /><Preloader /><Header />
     <main>
       <section className="hero">
         <div className="hero-media"><Image src="/images/hero-residence.png" alt="Contemporary limestone residence overlooking Pune at sunset" fill priority sizes="100vw" /></div>
@@ -145,6 +146,8 @@ export default function HomeExperience() {
         <div className="stats">{[[12,"+","Years of experience"],[250,"+","Properties"],[18,"","Pune micro-markets"],[96,"%","Client referrals"]].map(([value,suffix,label]) => <div className="stat" key={String(label)}><strong data-value={value} data-suffix={suffix}>{value}{suffix}</strong><span>{label}</span></div>)}</div>
       </section>
 
+      <ClientsPanel />
+
       <DecisionSplit />
 
       <section className="testimonials-section">
@@ -159,7 +162,7 @@ export default function HomeExperience() {
       </section>
 
       <section className="contact-section" id="contact"><div className="shell contact-grid"><div><h2 className="display reveal">A private introduction<br /><span className="heading-accent">to your next address.</span></h2><p className="reveal">Tell us what you’re looking for and we’ll help you discover the right property.</p></div>
-        <form onSubmit={submit} className="contact-form reveal">{submitted ? <motion.div className="form-success" initial={{ opacity: 0 }} animate={{ opacity: 1 }}><span>✓</span><h3>Thank you.</h3><p>We’ll be in touch shortly.</p><button type="button" onClick={() => setSubmitted(false)}>Send another enquiry</button></motion.div> : <><label><span>Name</span><input required name="name" autoComplete="name" /></label><label><span>Email</span><input required type="email" name="email" autoComplete="email" /></label><label><span>Phone</span><input required type="tel" name="phone" autoComplete="tel" /></label><label><span>Property preference</span><select required name="preference" defaultValue=""><option value="" disabled>Select an option</option><option>Luxury apartment</option><option>Private villa</option><option>Investment property</option><option>Advisory</option></select></label><button className="submit-button" type="submit">Start a conversation <Arrow /></button></>}</form></div></section>
+        <form onSubmit={submit} className="contact-form reveal">{submitted ? <motion.div className="form-success" initial={{ opacity: 0 }} animate={{ opacity: 1 }}><span>✓</span><h3>Thank you.</h3><p>We’ll be in touch shortly.</p><button type="button" onClick={() => setSubmitted(false)}>Send another enquiry</button></motion.div> : <><label><span>Name</span><input required name="name" autoComplete="name" /></label><label><span>Email</span><input required type="email" name="email" autoComplete="email" /></label><label><span>Phone</span><input required type="tel" name="phone" autoComplete="tel" /></label><label><span>Solution required</span><select required name="preference" defaultValue=""><option value="" disabled>Select an option</option><option>Land Plotting Development</option><option>NA Plotting</option><option>Land Building Development &amp; Construction</option><option>Commercial Leasing</option><option>Land Development</option></select></label><button className="submit-button" type="submit">Start a conversation <Arrow /></button></>}</form></div></section>
 
       <section className="final-cta"><div className="final-orbit" aria-hidden="true"><span /><span /><i /></div><div className="shell"><h2>Let’s find<br /><span className="heading-accent">your place.</span></h2><MagneticLink href="#contact" outline>Schedule a private consultation</MagneticLink></div></section>
     </main>

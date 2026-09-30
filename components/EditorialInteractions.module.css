@@ -43,12 +43,6 @@
 .stackDeck {
   width: min(100%, 1440px);
   margin: 0 auto;
-  padding-bottom: 10vh;
-}
-
-.stackItem {
-  height: 82vh;
-  min-height: 650px;
 }
 
 .stackCard {
@@ -66,6 +60,7 @@
 .sand { background: #d4c0a1; color: var(--ink); }
 .sage { background: var(--sage); color: var(--ink); }
 .dark { background: var(--dark); color: var(--white); }
+.clay { background: #a96f52; color: var(--white); }
 
 .stackCopy {
   padding: clamp(36px, 5vw, 76px);
@@ -77,11 +72,122 @@
 .stackCopy h3 {
   max-width: 620px;
   margin: 0;
-  font-size: clamp(2.5rem, 3.5vw, 4.2rem);
+  font-size: clamp(2.25rem, 3.15vw, 3.8rem);
   font-weight: var(--weight-heading);
   line-height: 1;
   letter-spacing: -0.04em;
   text-transform: uppercase;
+}
+
+.clientsSection {
+  padding: clamp(105px, 11vw, 165px) 4vw;
+  color: var(--white);
+  background: var(--dark);
+}
+
+.clientsInner {
+  width: min(100%, 1440px);
+  margin: 0 auto;
+}
+
+.clientsHeading {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.32fr) 1fr;
+  gap: 70px;
+  align-items: start;
+  margin-bottom: clamp(65px, 8vw, 110px);
+}
+
+.clientsHeading > p {
+  margin: 11px 0 0;
+  color: var(--champagne);
+  font-size: 0.72rem;
+  font-weight: var(--weight-label);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.clientsHeading h2 {
+  margin: 0;
+  font-size: clamp(3.1rem, 5vw, 5.75rem);
+  font-weight: var(--weight-heading);
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.clientsHeading h2 span {
+  color: var(--champagne);
+}
+
+.clientGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.clientName {
+  min-height: 190px;
+  padding: 25px 28px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid rgba(255, 255, 255, 0.22);
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.clientName:last-child {
+  border-right: 0;
+}
+
+.clientName:hover {
+  color: var(--ink);
+  background: var(--champagne);
+}
+
+.clientName span {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  opacity: 0.55;
+}
+
+.clientLogo {
+  position: relative;
+  width: min(100%, 210px);
+  height: 80px;
+}
+
+.clientLogo img {
+  object-fit: contain;
+  object-position: left bottom;
+}
+
+.panchshilLogo {
+  width: 92px;
+  height: 92px;
+}
+
+.abilLogo {
+  width: min(100%, 220px);
+  height: 72px;
+}
+
+.malpaniLogo {
+  width: 70px;
+  height: 98px;
+}
+
+.kirloskarLogo {
+  width: min(100%, 220px);
+  height: 90px;
+  overflow: hidden;
+}
+
+.kirloskarLogo img {
+  filter: invert(1);
+  mix-blend-mode: screen;
+  transform: scale(1.22);
 }
 
 .stackCopy p {
@@ -229,6 +335,23 @@
   .stackCard {
     grid-template-columns: 1fr 0.9fr;
   }
+
+  .clientsHeading {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .clientGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .clientName:nth-child(2) {
+    border-right: 0;
+  }
+
+  .clientName:nth-child(-n + 2) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  }
 }
 
 @media (max-width: 767px) {
@@ -246,14 +369,9 @@
     font-size: clamp(2.75rem, 10.8vw, 4rem);
   }
 
-  .stackItem {
-    height: 78vh;
-    min-height: 640px;
-  }
-
   .stackCard {
-    height: 64vh;
-    min-height: 550px;
+    height: auto;
+    min-height: 620px;
     grid-template-columns: 1fr;
     grid-template-rows: 1fr 0.86fr;
     border-radius: 16px;
@@ -264,7 +382,7 @@
   }
 
   .stackCopy h3 {
-    font-size: clamp(2.25rem, 9.5vw, 3.5rem);
+    font-size: clamp(2rem, 8.7vw, 3.2rem);
   }
 
   .stackCopy p {
@@ -274,6 +392,37 @@
 
   .stackCopy a {
     margin-top: 24px;
+  }
+
+  .clientsSection {
+    padding: 90px 18px;
+  }
+
+  .clientsHeading h2 {
+    font-size: clamp(2.65rem, 10.8vw, 4rem);
+  }
+
+  .clientGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .clientName {
+    min-height: 132px;
+    padding: 20px 4px 22px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  .clientName:nth-child(3) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  .clientName:last-child {
+    border-bottom: 0;
+  }
+
+  .clientLogo img {
+    object-position: left center;
   }
 
   .choreographyIntro,
@@ -372,12 +521,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .stackItem {
-    height: auto;
-    min-height: 0;
-    margin-bottom: 24px;
-  }
-
   .stackCard {
     min-height: 620px;
   }

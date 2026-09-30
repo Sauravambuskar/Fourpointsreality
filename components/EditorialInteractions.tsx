@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import { ArrowIcon } from "@/components/ArrowIcon";
-import StackingCards, { StackingCardItem } from "@/components/fancy/blocks/stacking-cards";
 import { ScrollChoreography } from "@/components/ui/scroll-choreography";
 import { ScrollSplitCard } from "@/components/ui/scroll-split-card";
+import { StackflowCards } from "@/components/ui/stackflow-cards";
 import styles from "./EditorialInteractions.module.css";
 
 type DecisionIconKind = "architecture" | "location" | "value";
@@ -39,32 +39,39 @@ function DecisionIcon({ kind }: { kind: DecisionIconKind }) {
 
 const advisoryCards = [
   {
-    title: "Buy with clarity",
-    text: "A focused shortlist shaped around how you want to live, where you need to be and what should hold value.",
+    title: "Land Plotting Development",
+    text: "End-to-end plotted development, from site planning and infrastructure to a market-ready layout.",
     image: "/images/aria-residence.png",
-    alt: "Contemporary apartment residence selected for a buyer",
+    alt: "Planned residential development with landscaped open spaces",
     tone: "cream",
   },
   {
-    title: "Sell with confidence",
-    text: "Clear positioning, presentation and negotiation designed to bring the right buyer to the table.",
-    image: "/images/story-interior.png",
-    alt: "Warm premium interior prepared for property presentation",
+    title: "NA Plotting",
+    text: "Thoughtfully planned non-agricultural plots backed by clear development strategy and execution.",
+    image: "/images/decision-location.png",
+    alt: "Land planning model representing non-agricultural plots",
     tone: "sand",
   },
   {
-    title: "Invest with context",
-    text: "Local demand, infrastructure and developer quality translated into a practical long-term property strategy.",
-    image: "/images/material-detail.png",
-    alt: "Premium architectural detail representing property value",
+    title: "Land Building Development & Construction",
+    text: "Integrated building development and construction with attention to quality, timelines and long-term value.",
+    image: "/images/decision-architecture.png",
+    alt: "Contemporary building architecture under development",
     tone: "sage",
   },
   {
-    title: "Move with support",
-    text: "One attentive team across visits, documentation, negotiation and closing, with every detail kept visible.",
+    title: "Commercial Leasing",
+    text: "Strategic leasing support that connects commercial spaces with the right businesses and occupiers.",
     image: "/images/advisory-lifestyle.png",
-    alt: "FourPoints advisor supporting clients through a property decision",
+    alt: "Commercial property advisors discussing a leasing opportunity",
     tone: "dark",
+  },
+  {
+    title: "Land Development",
+    text: "Practical development solutions that unlock a site's potential through planning, coordination and delivery.",
+    image: "/images/oakline-villa.png",
+    alt: "Developed land with completed residential infrastructure",
+    tone: "clay",
   },
 ];
 
@@ -102,31 +109,54 @@ export function AdvisoryStack() {
   return (
     <section className={styles.stackSection} id="services">
       <div className={styles.stackHeading}>
-        <h2>Property decisions,<br /><span>handled thoughtfully.</span></h2>
-        <p>Four connected services, one clear standard: advice that makes every next step easier to understand.</p>
+        <h2>Real estate solutions,<br /><span>built around the land.</span></h2>
+        <p>Five connected capabilities spanning plotting, development, construction and commercial leasing.</p>
       </div>
 
-      <StackingCards totalCards={advisoryCards.length} scaleMultiplier={0.018} className={styles.stackDeck}>
-        {advisoryCards.map((card, index) => (
-          <StackingCardItem
-            index={index}
-            topPosition={`${82 + index * 16}px`}
-            className={styles.stackItem}
-            key={card.title}
-          >
-            <article className={`${styles.stackCard} ${styles[card.tone]}`}>
-              <div className={styles.stackCopy}>
-                <h3>{card.title}</h3>
-                <p>{card.text}</p>
-                <a href="#contact">Start a conversation <ArrowIcon /></a>
-              </div>
-              <div className={styles.stackImage}>
-                <Image src={card.image} alt={card.alt} fill sizes="(max-width: 767px) 100vw, 48vw" />
-              </div>
-            </article>
-          </StackingCardItem>
+      <StackflowCards className={styles.stackDeck}>
+        {advisoryCards.map((card) => (
+          <article className={`${styles.stackCard} ${styles[card.tone]}`} key={card.title}>
+            <div className={styles.stackCopy}>
+              <h3>{card.title}</h3>
+              <p>{card.text}</p>
+              <a href="#contact">Start a conversation <ArrowIcon /></a>
+            </div>
+            <div className={styles.stackImage}>
+              <Image src={card.image} alt={card.alt} fill sizes="(max-width: 767px) 100vw, 48vw" />
+            </div>
+          </article>
         ))}
-      </StackingCards>
+      </StackflowCards>
+    </section>
+  );
+}
+
+const clients = [
+  { name: "Panchshil Realty", logo: "/images/clients/panchshil.png", logoClass: "panchshilLogo" },
+  { name: "ABIL Group", logo: "/images/clients/abil.webp", logoClass: "abilLogo" },
+  { name: "Malpani Group", logo: "/images/clients/malpani.png", logoClass: "malpaniLogo" },
+  { name: "Kirloskar Group", logo: "/images/clients/kirloskar.jpg", logoClass: "kirloskarLogo" },
+];
+
+export function ClientsPanel() {
+  return (
+    <section className={styles.clientsSection} id="clients" aria-labelledby="clients-title">
+      <div className={styles.clientsInner}>
+        <div className={styles.clientsHeading}>
+          <p>Selected clients</p>
+          <h2 id="clients-title">Trusted by names<br /><span>that shape the region.</span></h2>
+        </div>
+        <div className={styles.clientGrid}>
+          {clients.map((client, index) => (
+            <div className={styles.clientName} key={client.name}>
+              <span>0{index + 1}</span>
+              <div className={`${styles.clientLogo} ${styles[client.logoClass]}`}>
+                <Image src={client.logo} alt={client.name} fill sizes="(max-width: 767px) 180px, 220px" unoptimized />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
