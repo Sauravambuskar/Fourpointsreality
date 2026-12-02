@@ -67,10 +67,16 @@ const decisionCards = [
 ];
 
 const clients = [
-  { name: "Panchshil Realty", logo: "/images/clients/panchshil.png", logoClass: "panchshilLogo" },
-  { name: "ABIL Group", logo: "/images/clients/abil.webp", logoClass: "abilLogo" },
-  { name: "Malpani Group", logo: "/images/clients/malpani.png", logoClass: "malpaniLogo" },
-  { name: "Kirloskar Group", logo: "/images/clients/kirloskar.jpg", logoClass: "kirloskarLogo" },
+  { name: "Panchshil Realty", role: "Real estate client", logo: "/images/clients/panchshil.png", logoClass: "panchshilLogo" },
+  { name: "ABIL Group", role: "Real estate client", logo: "/images/clients/abil.webp", logoClass: "abilLogo" },
+  { name: "Malpani Group", role: "Real estate client", logo: "/images/clients/malpani.png", logoClass: "malpaniLogo" },
+  { name: "Kirloskar Group", role: "Corporate client", logo: "/images/clients/kirloskar.jpg", logoClass: "kirloskarLogo" },
+  { name: "BMW", role: "Global brand", mark: "BMW", markClass: "bmwMark" },
+  { name: "BNW Developments", role: "Development partner", logo: "/media/brand/bnw-logo.png", logoClass: "bnwLogo" },
+  { name: "Radisson Blu", role: "Hospitality brand", mark: "Radisson", submark: "BLU", markClass: "radissonMark" },
+  { name: "Taj", role: "Hospitality brand", mark: "TAJ", markClass: "tajMark" },
+  { name: "Tonino Lamborghini", role: "Branded residences", mark: "TONINO", submark: "LAMBORGHINI", markClass: "lamborghiniMark" },
+  { name: "Orvessa by Michel Adam", role: "Project brand", mark: "Orvessa", submark: "BY MICHEL ADAM", markClass: "orvessaMark" },
 ];
 
 export function ClientsPanel() {
@@ -78,16 +84,23 @@ export function ClientsPanel() {
     <section className={styles.clientsSection} id="clients" aria-labelledby="clients-title">
       <div className={styles.clientsInner}>
         <div className={styles.clientsHeading}>
-          <p>Selected clients</p>
+          <p>Clients &amp; project partners</p>
           <h2 id="clients-title">Trusted by names<br /><span>that shape the region.</span></h2>
         </div>
         <div className={styles.clientGrid}>
-          {clients.map((client, index) => (
+          {clients.map((client) => (
             <div className={styles.clientName} key={client.name}>
-              <span>0{index + 1}</span>
-              <div className={`${styles.clientLogo} ${styles[client.logoClass]}`}>
-                <Image src={client.logo} alt={client.name} fill sizes="(max-width: 767px) 180px, 220px" unoptimized />
-              </div>
+              <span className={styles.clientMeta}>{client.role}</span>
+              {client.logo ? (
+                <div className={`${styles.clientLogo} ${client.logoClass ? styles[client.logoClass] : ""}`}>
+                  <Image src={client.logo} alt={client.name} fill sizes="(max-width: 767px) 180px, 220px" unoptimized />
+                </div>
+              ) : (
+                <div className={`${styles.clientWordmark} ${client.markClass ? styles[client.markClass] : ""}`} aria-label={client.name}>
+                  <strong>{client.mark}</strong>
+                  {client.submark && <small>{client.submark}</small>}
+                </div>
+              )}
             </div>
           ))}
         </div>

@@ -128,23 +128,21 @@
 
 .clientGrid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid rgba(255, 255, 255, 0.22);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1px;
+  padding: 1px;
+  background: rgba(255, 255, 255, 0.22);
 }
 
 .clientName {
-  min-height: 190px;
-  padding: 25px 28px 30px;
+  min-width: 0;
+  min-height: 184px;
+  padding: 24px 24px 28px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  border-right: 1px solid rgba(255, 255, 255, 0.22);
+  background: var(--dark);
   transition: color 0.3s ease, background-color 0.3s ease;
-}
-
-.clientName:last-child {
-  border-right: 0;
 }
 
 .clientName:hover {
@@ -152,10 +150,13 @@
   background: var(--champagne);
 }
 
-.clientName span {
+.clientMeta {
   font-size: 0.68rem;
-  letter-spacing: 0.16em;
-  opacity: 0.55;
+  font-weight: var(--weight-label);
+  letter-spacing: 0.11em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  opacity: 0.62;
 }
 
 .clientLogo {
@@ -188,6 +189,90 @@
   width: min(100%, 220px);
   height: 90px;
   overflow: hidden;
+}
+
+.bnwLogo {
+  width: min(100%, 195px);
+  height: 78px;
+}
+
+.clientWordmark {
+  display: flex;
+  min-height: 80px;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: var(--white);
+  line-height: 0.9;
+  transition: color 0.3s ease;
+}
+
+.clientName:hover .clientWordmark {
+  color: var(--ink);
+}
+
+.clientWordmark strong,
+.clientWordmark small {
+  display: block;
+}
+
+.bmwMark strong {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(2.2rem, 3vw, 3.65rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.radissonMark strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 2.5vw, 3.2rem);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.055em;
+}
+
+.radissonMark small {
+  margin-top: 7px;
+  color: #4da4e2;
+  font: 700 0.76rem/1 Arial, sans-serif;
+  letter-spacing: 0.24em;
+}
+
+.tajMark strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.6rem, 3.5vw, 4.4rem);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
+
+.lamborghiniMark strong,
+.lamborghiniMark small {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+}
+
+.lamborghiniMark strong {
+  font-size: clamp(1.2rem, 1.45vw, 1.65rem);
+  letter-spacing: 0.18em;
+}
+
+.lamborghiniMark small {
+  margin-top: 8px;
+  font-size: clamp(0.76rem, 0.9vw, 0.96rem);
+  letter-spacing: 0.12em;
+}
+
+.orvessaMark strong {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 2.8vw, 3.5rem);
+  font-weight: var(--weight-heading);
+  letter-spacing: -0.055em;
+}
+
+.orvessaMark small {
+  margin-top: 8px;
+  font-size: 0.62rem;
+  font-weight: var(--weight-label);
+  letter-spacing: 0.2em;
 }
 
 .kirloskarLogo img {
@@ -436,14 +521,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .clientName:nth-child(2) {
-    border-right: 0;
-  }
-
-  .clientName:nth-child(-n + 2) {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
-  }
-
   .compareHeading,
   .compareFooter {
     grid-template-columns: 1fr;
@@ -546,17 +623,7 @@
 
   .clientName {
     min-height: 132px;
-    padding: 20px 4px 22px;
-    border-right: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
-  }
-
-  .clientName:nth-child(3) {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
-  }
-
-  .clientName:last-child {
-    border-bottom: 0;
+    padding: 20px 18px 22px;
   }
 
   .clientLogo img {
