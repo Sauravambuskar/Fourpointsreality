@@ -1,8 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowIcon } from "@/components/ArrowIcon";
-import StackingCards, { StackingCardItem } from "@/components/fancy/blocks/stacking-cards";
 import { ScrollChoreography } from "@/components/ui/scroll-choreography";
 import { ScrollSplitCard } from "@/components/ui/scroll-split-card";
 import { SplitImageCompare } from "@/components/ui/split-image-compare";
@@ -38,44 +36,6 @@ function DecisionIcon({ kind }: { kind: DecisionIconKind }) {
   );
 }
 
-const advisoryCards = [
-  {
-    title: "Land Plotting Development",
-    text: "End-to-end plotted development, from site planning and infrastructure to a market-ready layout.",
-    image: "/images/aria-residence.png",
-    alt: "Planned residential development with landscaped open spaces",
-    tone: "cream",
-  },
-  {
-    title: "NA Plotting",
-    text: "Thoughtfully planned non-agricultural plots backed by clear development strategy and execution.",
-    image: "/images/decision-location.png",
-    alt: "Land planning model representing non-agricultural plots",
-    tone: "sand",
-  },
-  {
-    title: "Land Building Development & Construction",
-    text: "Integrated building development and construction with attention to quality, timelines and long-term value.",
-    image: "/images/decision-architecture.png",
-    alt: "Contemporary building architecture under development",
-    tone: "sage",
-  },
-  {
-    title: "Commercial Leasing",
-    text: "Strategic leasing support that connects commercial spaces with the right businesses and occupiers.",
-    image: "/images/advisory-lifestyle.png",
-    alt: "Commercial property advisors discussing a leasing opportunity",
-    tone: "dark",
-  },
-  {
-    title: "Land Development",
-    text: "Practical development solutions that unlock a site's potential through planning, coordination and delivery.",
-    image: "/images/oakline-villa.png",
-    alt: "Developed land with completed residential infrastructure",
-    tone: "clay",
-  },
-];
-
 const decisionCards = [
   {
     title: "Architecture",
@@ -105,39 +65,6 @@ const decisionCards = [
     icon: <DecisionIcon kind="value" />,
   },
 ];
-
-export function AdvisoryStack() {
-  return (
-    <section className={styles.stackSection} id="services">
-      <div className={styles.stackHeading}>
-        <h2>Real estate solutions,<br /><span>built around the land.</span></h2>
-        <p>Five connected capabilities spanning plotting, development, construction and commercial leasing.</p>
-      </div>
-
-      <StackingCards totalCards={advisoryCards.length} scaleMultiplier={0.018} className={styles.stackDeck}>
-        {advisoryCards.map((card, index) => (
-          <StackingCardItem
-            index={index}
-            topPosition={`${72 + index * 14}px`}
-            className={styles.stackItem}
-            key={card.title}
-          >
-            <article className={`${styles.stackCard} ${styles[card.tone]}`}>
-              <div className={styles.stackCopy}>
-                <h3>{card.title}</h3>
-                <p>{card.text}</p>
-                <a href="#contact">Start a conversation <ArrowIcon /></a>
-              </div>
-              <div className={styles.stackImage}>
-                <Image src={card.image} alt={card.alt} fill sizes="(max-width: 767px) 100vw, 48vw" />
-              </div>
-            </article>
-          </StackingCardItem>
-        ))}
-      </StackingCards>
-    </section>
-  );
-}
 
 const clients = [
   { name: "Panchshil Realty", logo: "/images/clients/panchshil.png", logoClass: "panchshilLogo" },
@@ -189,7 +116,7 @@ export function ArchitectureChoreography() {
           topLeft: "Natural stone and wood architectural detail",
           topRight: "Warm contemporary residence interior",
           bottomLeft: "Landscaped private villa",
-          bottomRight: "Contemporary Pune apartment architecture",
+          bottomRight: "Contemporary apartment architecture",
         }}
       >
         <div className={styles.choreographyCaption}>

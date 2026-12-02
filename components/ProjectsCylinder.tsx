@@ -9,7 +9,7 @@ import styles from "./ProjectsCylinder.module.css";
 const carouselItems = [
   {
     title: "Curated residences",
-    location: "Across Pune's most considered addresses",
+    location: "Across carefully selected addresses",
     description:
       "A focused selection of apartments and villas chosen for architecture, liveability, location and enduring value.",
     image: "/images/aria-residence.png",
@@ -19,9 +19,9 @@ const carouselItems = [
     title: "Market clarity",
     location: "Local knowledge, clearly explained",
     description:
-      "Street-level insight into pricing, connectivity, future growth and the character of every Pune micro-market.",
+      "Clear insight into pricing, connectivity, future growth and the character of each market.",
     image: "/images/hero-residence.png",
-    alt: "Modern Pune residence at sunset",
+    alt: "Modern residence at sunset",
   },
   {
     title: "Private buyer advisory",
@@ -92,14 +92,14 @@ export default function ProjectsCylinder() {
         <div className={styles.headingRow}>
           <h2>
             A sharper view of
-            <span>Pune real estate.</span>
+            <span>real estate.</span>
           </h2>
 
           <div className={styles.activeCopy} aria-live="polite">
             <h3>{activeItem.title}</h3>
             <strong>{activeItem.location}</strong>
             <p>{activeItem.description}</p>
-            <a href="#contact">Discuss your requirement <ArrowIcon /></a>
+            <a href="/contact">Discuss your requirement <ArrowIcon /></a>
           </div>
         </div>
 

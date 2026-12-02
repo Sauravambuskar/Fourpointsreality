@@ -1,18 +1,21 @@
 "use client";
 
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { FormEvent, MouseEvent as ReactMouseEvent, useEffect, useRef, useState } from "react";
 import VariableFontHoverByLetter from "./fancy/text/variable-font-hover-by-letter";
-import { AdvisoryStack, ArchitectureChoreography, ClientsPanel, DecisionSplit, DevelopmentCompare } from "./EditorialInteractions";
+import { ClientsPanel, DecisionSplit } from "./EditorialInteractions";
 import { ArrowIcon } from "./ArrowIcon";
-import { journal, properties } from "./siteData";
-import ProjectsCylinder from "./ProjectsCylinder";
+import { projects, type FeaturedProject } from "./siteData";
 import { SmoothCursor } from "./ui/smooth-cursor";
-import TestimonialRiff from "./TestimonialRiff";
+import { SiteFooter, SiteHeader } from "./SiteChrome";
+import { LeadConsent } from "./LeadConsent";
+import { submitLead } from "@/lib/lead";
+import { InternationalCollection } from "./InternationalCollection";
+import { DubaiInvestmentSection } from "./DubaiInvestmentSection";
 
 function Logo({ light = false, full = false }: { light?: boolean; full?: boolean }) {
   return <a href="#top" className={`logo ${light ? "light" : ""} ${full ? "logo-full" : "logo-compact"}`} aria-label="FourPoints Realty home">
@@ -34,31 +37,29 @@ function MagneticLink({ href, children, outline = false }: { href: string; child
   return <a ref={ref} href={href} onMouseMove={move} onMouseLeave={() => gsap.to(ref.current, { x: 0, y: 0, duration: 0.55, ease: "power3.out" })} className={`button ${outline ? "outline" : ""}`}>{children}<Arrow /></a>;
 }
 
-function Header() {
-  const [open, setOpen] = useState(false);
-  const links = ["Projects", "Properties", "About", "Services", "Journal", "Contact"];
-  return <>
-    <header className="site-header">
-      <Logo />
-      <nav className="desktop-nav" aria-label="Main navigation">{links.map((item) => <a key={item} href={`#${item.toLowerCase()}`}>{item}</a>)}</nav>
-      <a className="header-cta" href="#contact">Schedule a visit <Arrow /></a>
-      <button className="menu-button" onClick={() => setOpen(true)} aria-label="Open navigation"><span /><span /></button>
-    </header>
-    <AnimatePresence>{open && <motion.div className="mobile-menu" initial={{ y: "-100%" }} animate={{ y: 0 }} exit={{ y: "-100%" }} transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1] }}>
-      <div className="mobile-menu-top"><Logo /><button onClick={() => setOpen(false)} aria-label="Close navigation">Close</button></div>
-      <nav>{links.map((item, index) => <motion.a key={item} href={`#${item.toLowerCase()}`} onClick={() => setOpen(false)} initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.16 + index * 0.06 }}>{item}</motion.a>)}</nav>
-      <p>Pune, Maharashtra · India</p>
-    </motion.div>}</AnimatePresence>
-  </>;
-}
-
 function Preloader() {
   return <div className="preloader"><div className="preloader-brand"><Logo full /></div><div className="load-line"><i /></div></div>;
 }
 
-export default function HomeExperience() {
+export default function HomeExperience({
+  initialProjects = projects,
+  pageContent = {},
+}: {
+  initialProjects?: readonly FeaturedProject[];
+  pageContent?: Record<string, unknown>;
+}) {
   const root = useRef<HTMLDivElement>(null);
+  const legacyText = (key: string, legacy: string, replacement: string) => {
+    const value = String(pageContent[key] || "").trim();
+    return !value || value === legacy ? replacement : value;
+  };
+  const heroTitle = legacyText("heroTitle", "Spaces that shape the way you live.", "Dubai residences, selected with clarity.");
+  const heroLines = heroTitle === "Dubai residences, selected with clarity."
+    ? ["Dubai residences,", "selected with", "clarity."]
+    : [heroTitle];
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [formError, setFormError] = useState("");
 
   useEffect(() => {
     if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
@@ -102,67 +103,68 @@ export default function HomeExperience() {
     return () => { context.revert(); cancelAnimationFrame(raf); window.removeEventListener("scroll", syncHeader); document.documentElement.classList.remove("is-loading"); lenis.destroy(); };
   }, []);
 
-  const submit = (event: FormEvent) => { event.preventDefault(); setSubmitted(true); };
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setSubmitting(true);
+    setFormError("");
+    const data = new FormData(event.currentTarget);
+    try {
+      await submitLead({
+        name: String(data.get("name") || ""),
+        email: String(data.get("email") || ""),
+        phone: String(data.get("phone") || ""),
+        project: String(data.get("preference") || "General FourPoints enquiry"),
+        source: "fourpoints-home",
+        consent_contact: data.get("consent_contact") === "on",
+        consent_privacy: data.get("consent_privacy") === "on",
+      });
+      setSubmitted(true);
+    } catch (reason) {
+      setFormError(reason instanceof Error ? reason.message : "Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   return <div ref={root} id="top">
-    <SmoothCursor /><Preloader /><Header />
+    <SmoothCursor /><Preloader /><SiteHeader />
     <main>
       <section className="hero">
-        <div className="hero-media"><Image src="/images/hero-residence.png" alt="Contemporary limestone residence overlooking Pune at sunset" fill priority sizes="100vw" /></div>
+        <div className="hero-media"><Image src="/media/projects/orvessa-v3.png" alt="Orvessa Residences in Al Furjan, Dubai at sunset" fill priority sizes="100vw" /></div>
         <div className="hero-shade" />
         <div className="hero-content shell">
           <h1>
-            <span className="line"><VariableFontHoverByLetter label="Spaces that" className="hero-word" fromFontVariationSettings="'wght' 760" toFontVariationSettings="'wght' 900" /></span>
-            <span className="line"><VariableFontHoverByLetter label="shape the way" className="hero-word" fromFontVariationSettings="'wght' 760" toFontVariationSettings="'wght' 900" staggerFrom="center" /></span>
-            <span className="line"><VariableFontHoverByLetter label="you live." className="hero-word" fromFontVariationSettings="'wght' 760" toFontVariationSettings="'wght' 900" staggerFrom="last" /></span>
+            {heroLines.map((line, index) => <span className="line" key={line}><VariableFontHoverByLetter label={line} className="hero-word" fromFontVariationSettings="'wght' 760" toFontVariationSettings="'wght' 900" staggerFrom={index === 1 ? "center" : index === 2 ? "last" : undefined} /></span>)}
           </h1>
-          <div className="hero-intro"><p>Curated residences, thoughtful spaces and exceptional real estate across Pune.</p><div className="hero-actions"><MagneticLink href="#properties">Explore properties</MagneticLink><MagneticLink href="#contact" outline>Schedule a visit</MagneticLink></div></div>
+          <div className="hero-intro"><p>{legacyText("heroIntro", "Curated residences, thoughtful spaces and exceptional real estate opportunities.", "Curated Dubai residences, clear market context and personal guidance from first shortlist to final decision.")}</p><div className="hero-actions"><MagneticLink href="/projects">Explore Dubai projects</MagneticLink><MagneticLink href="/contact" outline>Schedule a visit</MagneticLink></div></div>
         </div>
       </section>
 
       <section className="intro-section shell" id="approach">
         <div className="intro-grid">
-          <div><h2 className="display reveal">The FourPoints approach<br /><span className="heading-accent">to real estate.</span></h2><p className="lede reveal">We bring architecture, light, location and long-term value together to offer property guidance with a clear point of view.</p></div>
+          <div><h2 className="display reveal">{legacyText("approachTitle", "The FourPoints approach to real estate.", "A clearer way to discover Dubai property.")}</h2><p className="lede reveal">{legacyText("approachCopy", "We bring architecture, light, location and long-term value together to offer property guidance with a clear point of view.", "We compare location, developer quality, design, payment structure and long-term potential so every Dubai property decision begins with the full picture.")}</p></div>
         </div>
-        <div className="intro-media image-reveal" data-cursor="VIEW"><Image src="/images/story-interior.png" alt="Warm, contemporary residence interior with garden court" fill sizes="(max-width: 768px) 100vw, 78vw" /></div>
+        <div className="intro-media image-reveal" data-cursor="VIEW"><Image src="/media/projects/orvessa-residences/02-residences.webp" alt="Rooftop pool and Dubai skyline at Orvessa Residences in Al Furjan" fill sizes="(max-width: 768px) 100vw, 78vw" style={{ objectPosition: "center top" }} /></div>
       </section>
 
-      <AdvisoryStack />
+      <InternationalCollection projects={initialProjects} />
 
-      <section className="properties-section shell" id="properties">
-        <div className="property-heading reveal"><div><h2 className="display">Selected properties<br /><span className="heading-accent">worth coming home to.</span></h2></div><p>A considered collection of residences chosen for how they feel, function and endure.</p></div>
-        <div className="property-grid">{properties.map((property) => <article className="property-card" key={property.name} data-cursor="VIEW">
-          <a href="#contact"><div className="property-image image-reveal"><Image src={property.image} alt={`${property.name}, ${property.area}`} fill sizes="(max-width: 768px) 100vw, 46vw" /></div>
-          <div className="property-meta"><span>{property.kind}</span></div><h3>{property.name}</h3><div className="property-bottom"><p>{property.area}</p><p>{property.price}</p><Arrow /></div></a>
-        </article>)}</div>
-      </section>
-
-      <ProjectsCylinder />
-
-      <ArchitectureChoreography />
-
-      <DevelopmentCompare />
+      <DubaiInvestmentSection />
 
       <section className="about-section shell" id="about">
-        <div className="about-grid"><div><h2 className="display reveal">FourPoints expertise.<br /><span className="heading-accent">Local knowledge and thoughtful advice.</span></h2></div><div className="about-copy reveal"><p>Based in Pune, FourPoints Realty combines local market knowledge with a modern approach to property discovery, advisory and investment.</p><p>We listen closely, research deeply and recommend only what we would stand behind ourselves.</p></div></div>
-        <div className="stats">{[[12,"+","Years of experience"],[250,"+","Properties"],[18,"","Pune micro-markets"],[96,"%","Client referrals"]].map(([value,suffix,label]) => <div className="stat" key={String(label)}><strong data-value={value} data-suffix={suffix}>{value}{suffix}</strong><span>{label}</span></div>)}</div>
+        <div className="about-grid"><div><h2 className="display reveal">Dubai property expertise.<br /><span className="heading-accent">Clear insight and thoughtful advice.</span></h2></div><div className="about-copy reveal"><p>FourPoints Realty combines UAE market understanding with a modern approach to property discovery, advisory and investment.</p><p>We listen closely, research deeply and recommend only the Dubai and UAE opportunities we would stand behind ourselves.</p></div></div>
+        <div className="stats">{[[12,"+","Years of experience"],[250,"+","Properties assessed"],[4,"","Featured projects"],[96,"%","Client referrals"]].map(([value,suffix,label]) => <div className="stat" key={String(label)}><strong data-value={value} data-suffix={suffix}>{value}{suffix}</strong><span>{label}</span></div>)}</div>
       </section>
 
       <ClientsPanel />
 
       <DecisionSplit />
 
-      <TestimonialRiff />
+      <section className="contact-section" id="contact"><div className="shell contact-grid"><div><h2 className="display reveal">{legacyText("contactTitle", "A private introduction to your next address.", "A private introduction to your next Dubai address.")}</h2><p className="reveal">{legacyText("contactCopy", "Tell us what you are looking for and we will help you discover the right property.", "Tell us what you are looking for and we will help you compare the right Dubai residences.")}</p></div>
+        <form onSubmit={submit} className="contact-form reveal">{submitted ? <motion.div className="form-success" initial={{ opacity: 0 }} animate={{ opacity: 1 }}><span>✓</span><h3>Thank you.</h3><p>We’ll be in touch shortly.</p><button type="button" onClick={() => setSubmitted(false)}>Send another enquiry</button></motion.div> : <><label><span>Name</span><input required name="name" autoComplete="name" /></label><label><span>Email</span><input required type="email" name="email" autoComplete="email" /></label><label><span>Phone</span><input required type="tel" name="phone" autoComplete="tel" /></label><label><span>Project of interest</span><select required name="preference" defaultValue=""><option value="" disabled>Select a BNW project</option>{initialProjects.map((project) => <option key={project.slug} value={project.name}>{project.name}</option>)}</select></label><LeadConsent />{formError && <p className="lead-form-error">{formError}</p>}<button className="submit-button" type="submit" disabled={submitting}>{submitting ? "Sending…" : <>Start a conversation <Arrow /></>}</button></>}</form></div></section>
 
-      <section className="journal-section shell" id="journal"><div className="journal-head reveal"><div><h2 className="display">From the journal:<br /><span className="heading-accent">notes on considered living.</span></h2></div><a href="#journal">View all stories <Arrow /></a></div>
-        <div className="journal-grid">{journal.map((item) => <article className="journal-card" key={item.title}><a href="#journal"><div className="journal-image image-reveal" data-cursor="VIEW"><Image src={item.image} alt="" fill sizes="(max-width: 768px) 100vw, 33vw" /></div><div className="journal-meta"><span>{item.tag}</span><span>{item.read}</span></div><h3>{item.title}</h3><span className="read-more">Read story <Arrow /></span></a></article>)}</div>
-      </section>
-
-      <section className="contact-section" id="contact"><div className="shell contact-grid"><div><h2 className="display reveal">A private introduction<br /><span className="heading-accent">to your next address.</span></h2><p className="reveal">Tell us what you’re looking for and we’ll help you discover the right property.</p></div>
-        <form onSubmit={submit} className="contact-form reveal">{submitted ? <motion.div className="form-success" initial={{ opacity: 0 }} animate={{ opacity: 1 }}><span>✓</span><h3>Thank you.</h3><p>We’ll be in touch shortly.</p><button type="button" onClick={() => setSubmitted(false)}>Send another enquiry</button></motion.div> : <><label><span>Name</span><input required name="name" autoComplete="name" /></label><label><span>Email</span><input required type="email" name="email" autoComplete="email" /></label><label><span>Phone</span><input required type="tel" name="phone" autoComplete="tel" /></label><label><span>Solution required</span><select required name="preference" defaultValue=""><option value="" disabled>Select an option</option><option>Land Plotting Development</option><option>NA Plotting</option><option>Land Building Development &amp; Construction</option><option>Commercial Leasing</option><option>Land Development</option></select></label><button className="submit-button" type="submit">Start a conversation <Arrow /></button></>}</form></div></section>
-
-      <section className="final-cta"><div className="final-orbit" aria-hidden="true"><span /><span /><i /></div><div className="shell"><h2>Let’s find<br /><span className="heading-accent">your place.</span></h2><MagneticLink href="#contact" outline>Schedule a private consultation</MagneticLink></div></section>
+      <section className="final-cta"><div className="final-orbit" aria-hidden="true"><span /><span /><i /></div><div className="shell"><h2>Let’s find<br /><span className="heading-accent">your place in Dubai.</span></h2><div className="final-cta-actions"><MagneticLink href="/projects#brochures" outline>Project brochures</MagneticLink><MagneticLink href="/contact" outline>Schedule a private consultation</MagneticLink></div></div></section>
     </main>
-    <footer className="footer"><div className="shell"><div className="footer-top"><Logo full /><div className="footer-address"><p>Pune, Maharashtra, India</p><a href="mailto:hello@fourpointsrealty.example">hello@fourpointsrealty.example</a><a href="tel:+919000000000">+91 90000 00000</a></div><div className="footer-links"><a href="#projects">Projects</a><a href="#properties">Properties</a><a href="#about">About</a><a href="#services">Services</a><a href="#journal">Journal</a><a href="#contact">Contact</a></div><div className="footer-social"><a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">YouTube</a></div></div><div className="footer-bottom"><span>© 2026 FourPoints Realty</span><span>Thoughtful spaces. Considered living.</span></div></div></footer>
+    <SiteFooter />
   </div>;
 }

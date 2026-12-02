@@ -1,0 +1,176 @@
+"use client";
+
+import type { FormEvent } from "react";
+import { useState } from "react";
+import Link from "next/link";
+import type { FeaturedProject } from "./siteData";
+import { submitLead } from "@/lib/lead";
+import { LeadConsent } from "./LeadConsent";
+import { BrochureGate } from "./BrochureGate";
+
+export function BnwHeader() {
+  return (
+    <nav className="bnw-nav">
+      <Link href="/" aria-label="Return to FourPoints Realty">
+        <img src="/media/brand/bnw-logo.png" alt="BNW Developments" className="bnw-brand-logo" />
+      </Link>
+      <a href="#contact" className="bnw-nav-action">Get Details</a>
+    </nav>
+  );
+}
+
+export function BnwFooter() {
+  return (
+    <footer className="bnw-footer">
+      <img src="/media/brand/bnw-logo.png" alt="BNW Developments" className="bnw-brand-logo" />
+      <p>Featured BNW Developments project information presented through FourPoints Realty.</p>
+      <Link href="/cookie-policy">Cookie policy</Link>
+    </footer>
+  );
+}
+
+function LeadPanel({ project }: { project: FeaturedProject }) {
+  const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setSubmitting(true);
+    setError("");
+    const data = new FormData(event.currentTarget);
+    try {
+      await submitLead({
+        name: String(data.get("name") || ""),
+        email: String(data.get("email") || ""),
+        phone: String(data.get("phone") || ""),
+        project: project.name,
+        message: [data.get("interest"), data.get("message")].filter(Boolean).join(" — ") || null,
+        source: "bnw-project-form",
+        consent_contact: data.get("consent_contact") === "on",
+        consent_privacy: data.get("consent_privacy") === "on",
+      });
+      setSubmitted(true);
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="bnw-lead-panel" id="contact">
+      <div className="bnw-form-card">
+        {submitted ? (
+          <div className="bnw-form-success">
+            <span>✓</span>
+            <h2>Thank you.</h2>
+            <p>Your request for {project.name} has been received.</p>
+            <button type="button" className="bnw-btn bnw-btn-secondary" onClick={() => setSubmitted(false)}>Send another enquiry</button>
+          </div>
+        ) : (
+          <>
+            <h2>Request {project.name} availability</h2>
+            <p>Receive current prices, floor plans, payment options and residence availability.</p>
+            <form className="bnw-lead-form" onSubmit={submit}>
+              <input required name="name" placeholder="Full name" autoComplete="name" />
+              <input required type="email" name="email" placeholder="Email address" autoComplete="email" />
+              <input required type="tel" name="phone" placeholder="Phone number" autoComplete="tel" />
+              <select required name="interest" defaultValue="">
+                <option value="" disabled>Residence type</option>
+                {project.residenceTypes.map((item) => <option key={item}>{item}</option>)}
+              </select>
+              <textarea name="message" placeholder="Tell us what you are looking for" />
+              <LeadConsent dark />
+              {error && <p className="bnw-form-error">{error}</p>}
+              <button type="submit" className="bnw-btn bnw-btn-primary" disabled={submitting}>{submitting ? "Sending…" : "Request Details"}</button>
+            </form>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default function ProjectLanding({ project }: { project: FeaturedProject }) {
+  return (
+    <div className="bnw-site">
+      <BnwHeader />
+      <main>
+        <section className="bnw-project-hero">
+          <div className="bnw-hero-visual" aria-hidden="true">
+            <img className="bnw-hero-backdrop" src={project.heroImage || project.image} alt="" style={{ objectPosition: project.heroPosition || "center" }} />
+            <img className="bnw-hero-product" src={project.image} alt="" />
+          </div>
+          <div className="bnw-hero-copy">
+            <div className="bnw-eyebrow">{project.area}</div>
+            <h1>{project.name}</h1>
+            {project.brand && <p className="bnw-brand-line">{project.brand} · {project.tagline}</p>}
+            <p className="bnw-hero-text">{project.description}</p>
+            <div className="bnw-hero-actions">
+              <BrochureGate pdfUrl={project.brochure} projectName={project.name} className="bnw-btn bnw-btn-secondary" />
+              <a href="#contact" className="bnw-btn bnw-btn-primary">Request Details</a>
+            </div>
+            <div className="bnw-hero-facts" aria-label="Project highlights">
+              <div><span>Starting from</span><strong>{project.price.replace("From ", "")}</strong></div>
+              <div><span>Residences</span><strong>{project.residences}</strong></div>
+              <div><span>Completion</span><strong>{project.completion}</strong></div>
+            </div>
+          </div>
+          <LeadPanel project={project} />
+        </section>
+
+        <section className="bnw-section bnw-section-alt">
+          <div className="bnw-section-head">
+            <div><div className="bnw-label">Project Details</div><h2>{project.name}</h2></div>
+            <p>{project.description}</p>
+          </div>
+          <div className="bnw-facts">
+            <div><span>Starting price</span><strong>{project.price.replace("From ", "")}</strong></div>
+            <div><span>Collection</span><strong>{project.residences}</strong></div>
+            <div><span>Expected completion</span><strong>{project.completion}</strong></div>
+          </div>
+          <p className="bnw-disclaimer">Prices, returns and completion dates are indicative and not guaranteed. Buyers should independently verify all commercial and legal information.</p>
+        </section>
+
+        <section className="bnw-section">
+          <div className="bnw-overview-grid">
+            <div>
+              <div className="bnw-label">Project Overview</div>
+              <h2>{project.name}</h2>
+              <p className="bnw-overview-copy">{project.overview}</p>
+            </div>
+            <div className="bnw-detail-panels">
+              <div className="bnw-detail-panel"><h3>Residence Types</h3><ul>{project.residenceTypes.map((item) => <li key={item}>{item}</li>)}</ul></div>
+              <div className="bnw-detail-panel"><h3>Amenities</h3><ul>{project.amenities.map((item) => <li key={item}>{item}</li>)}</ul></div>
+              <div className="bnw-detail-panel bnw-detail-wide"><h3>Location &amp; Connectivity</h3><ul>{project.locationHighlights.map((item) => <li key={item}>{item}</li>)}</ul></div>
+            </div>
+          </div>
+        </section>
+
+        <section className="bnw-section bnw-section-alt">
+          <div className="bnw-section-head">
+            <div><div className="bnw-label">Project Gallery</div><h2>Inside {project.name}.</h2></div>
+            <p>Architecture, amenities, interiors and residence details from the official project material.</p>
+          </div>
+          <div className={`bnw-gallery${project.gallery.length <= 2 ? " bnw-gallery-compact" : ""}`}>
+            {project.gallery.map((image) => (
+              <a key={image.src} href={image.src} target="_blank" rel="noreferrer" className="bnw-gallery-item">
+                <img src={image.src} alt={image.alt} loading="lazy" />
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <section className="bnw-brochure-band">
+          <div><div className="bnw-label">Official Project Brochure</div><h2>Review complete project details and availability.</h2><p>Open the official brochure or send an enquiry for current prices, floor plans and payment options.</p></div>
+          <div className="bnw-brochure-actions">
+            <BrochureGate pdfUrl={project.brochure} projectName={project.name} className="bnw-btn bnw-btn-secondary" />
+            <a href="#contact" className="bnw-btn bnw-btn-primary">Request Details</a>
+          </div>
+        </section>
+      </main>
+      <BnwFooter />
+    </div>
+  );
+}

@@ -1,3 +1,4 @@
+/* cssmodules-pure-no-check: Tailwind's development preflight is injected before module scoping. */
 .section {
   position: relative;
   overflow: hidden;

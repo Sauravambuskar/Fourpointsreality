@@ -2,18 +2,26 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import "@fontsource-variable/inter";
 import "./globals.css";
+import "./bnw-projects.css";
+import { PageVisitTracker } from "@/components/PageVisitTracker";
+import { CookieConsent } from "@/components/CookieConsent";
 
 export const metadata: Metadata = {
-  title: "FourPoints Realty | Thoughtful spaces. Considered living.",
+  title: {
+    default: "FourPoints Realty | Thoughtful spaces. Considered living.",
+    template: "%s | FourPoints Realty",
+  },
   description:
-    "Curated residences, thoughtful spaces and exceptional real estate across Pune.",
+    "Curated residences, thoughtful spaces and exceptional real estate opportunities.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body>
+        <PageVisitTracker />
         {children}
+        <CookieConsent />
         <Script id="force-site-start" strategy="beforeInteractive">
           {`(function () {
             var resetToStart = function () {
@@ -21,7 +29,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               requestAnimationFrame(function () { window.scrollTo(0, 0); });
             };
             if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-            document.documentElement.classList.add('is-loading');
+            if (window.location.pathname === '/') {
+              document.documentElement.classList.add('is-loading');
+            }
             resetToStart();
             window.setTimeout(function () {
               document.documentElement.classList.remove('is-loading');

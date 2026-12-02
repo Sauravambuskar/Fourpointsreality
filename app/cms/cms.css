@@ -1,0 +1,55 @@
+:root { --cms-ink:#181714; --cms-paper:#f1eee6; --cms-white:#fbfaf6; --cms-line:#d7d0c2; --cms-gold:#a9833f; --cms-green:#315343; --cms-red:#9b433c; }
+* { box-sizing:border-box; }
+body { margin:0; }
+.cms-shell { min-height:100vh; padding:36px clamp(18px,4vw,70px) 80px; background:var(--cms-paper); color:var(--cms-ink); font-family:Arial,sans-serif; }
+.cms-header { display:flex; justify-content:space-between; align-items:flex-end; gap:30px; padding-bottom:30px; border-bottom:1px solid var(--cms-line); }
+.cms-header>div>span,.cms-modal header span { color:var(--cms-gold); font-size:.68rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; }
+.cms-header h1 { margin:8px 0 4px; font-family:Georgia,serif; font-size:clamp(3.5rem,6vw,6rem); font-weight:400; line-height:.85; letter-spacing:-.05em; }
+.cms-header p { margin:18px 0 0; color:#6f695e; }
+.cms-header nav { display:flex; gap:8px; }
+.cms-header a,.cms-list article>button { padding:11px 14px; border:1px solid var(--cms-line); color:inherit; font-size:.72rem; text-decoration:none; background:transparent; cursor:pointer; }
+.cms-setup { margin:24px 0; padding:20px; border:1px solid #d5ad77; background:#fff4df; }
+.cms-setup strong,.cms-setup p,.cms-setup small { display:block; }
+.cms-setup p { margin:8px 0; color:#744f2e; font:12px monospace; }
+.cms-setup small { color:#715f4e; }
+.cms-summary { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; margin:28px 0; border:1px solid var(--cms-line); background:var(--cms-line); }
+.cms-summary div { padding:22px 24px; background:var(--cms-white); }
+.cms-summary strong { display:block; font-family:Georgia,serif; font-size:2.7rem; font-weight:400; }
+.cms-summary span { display:block; margin-top:5px; color:#6f695e; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; }
+.cms-toolbar { display:flex; justify-content:space-between; align-items:center; gap:18px; margin:36px 0 16px; border-bottom:1px solid var(--cms-line); }
+.cms-tabs { display:flex; gap:4px; }
+.cms-tabs button { padding:13px 20px; border:0; border-bottom:2px solid transparent; background:transparent; color:#716b60; font-weight:700; cursor:pointer; }
+.cms-tabs button.active { border-color:var(--cms-gold); color:var(--cms-ink); }
+.cms-add { margin-bottom:9px; padding:11px 17px; border:0; background:var(--cms-ink); color:#fff; font-size:.7rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; }
+.cms-notice { margin:10px 0; color:var(--cms-green); font-size:.78rem; font-weight:700; }
+.cms-list { display:grid; gap:8px; }
+.cms-list article { display:grid; grid-template-columns:62px minmax(0,1fr) 135px auto; align-items:center; gap:20px; min-height:112px; padding:18px 20px; border:1px solid var(--cms-line); background:var(--cms-white); }
+.cms-entry-order { color:#aaa293; font-family:Georgia,serif; font-size:1.55rem; }
+.cms-list h2 { margin:8px 0 4px; font-family:Georgia,serif; font-size:1.65rem; font-weight:400; line-height:1; }
+.cms-list article p { margin:0; color:#827b6f; font-size:.7rem; }
+.cms-status { padding:4px 7px; border-radius:20px; font-size:.58rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.cms-status.published { background:#dce8df; color:#315343; }
+.cms-status.draft { background:#e8e4da; color:#70695e; }
+.cms-entry-meta span,.cms-entry-meta strong { display:block; }
+.cms-entry-meta span { color:#837c70; font-size:.6rem; letter-spacing:.09em; text-transform:uppercase; }
+.cms-entry-meta strong { margin-top:7px; font-size:.72rem; }
+.cms-empty { padding:70px; border:1px dashed var(--cms-line); text-align:center; }
+.cms-empty h2 { font-family:Georgia,serif; font-size:2rem; font-weight:400; }
+.cms-empty p { color:#716b60; }
+.cms-modal { position:fixed; z-index:300; inset:0; display:grid; place-items:center; padding:18px; background:rgba(18,17,14,.72); backdrop-filter:blur(7px); }
+.cms-modal>form { width:min(100%,980px); max-height:94vh; overflow:auto; padding:34px; background:var(--cms-paper); box-shadow:0 28px 100px rgba(0,0,0,.35); }
+.cms-modal header { display:flex; justify-content:space-between; align-items:flex-start; gap:20px; padding-bottom:22px; border-bottom:1px solid var(--cms-line); }
+.cms-modal header h2 { margin:8px 0 0; font-family:Georgia,serif; font-size:2.7rem; font-weight:400; }
+.cms-modal header button { border:0; background:transparent; font-size:2rem; cursor:pointer; }
+.cms-editor-grid { display:grid; grid-template-columns:1fr 1fr; gap:0 24px; margin-top:24px; }
+.cms-field { display:grid; gap:8px; margin-bottom:20px; }
+.cms-field>span { color:#6f695e; font-size:.65rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.cms-field input,.cms-field select,.cms-field textarea { width:100%; padding:12px; border:1px solid var(--cms-line); outline:0; background:var(--cms-white); color:var(--cms-ink); font:inherit; line-height:1.5; }
+.cms-field input:focus,.cms-field select:focus,.cms-field textarea:focus { border-color:var(--cms-gold); box-shadow:0 0 0 2px rgba(169,131,63,.12); }
+.cms-fields { margin-top:10px; padding-top:10px; border-top:1px solid var(--cms-line); }
+.cms-fields h3 { margin:28px 0 5px; font-family:Georgia,serif; font-size:1.55rem; font-weight:400; }
+.cms-modal footer { display:grid; grid-template-columns:auto 1fr auto auto; gap:9px; align-items:center; position:sticky; bottom:-34px; margin:22px -34px -34px; padding:18px 34px; border-top:1px solid var(--cms-line); background:rgba(241,238,230,.96); backdrop-filter:blur(8px); }
+.cms-modal footer button { padding:12px 17px; border:1px solid var(--cms-line); background:transparent; cursor:pointer; }
+.cms-modal footer .cms-save { border-color:var(--cms-ink); background:var(--cms-ink); color:#fff; }
+.cms-modal footer .cms-delete { border-color:#cfaaa6; color:var(--cms-red); }
+@media(max-width:760px){.cms-shell{padding:24px 14px 60px}.cms-header{align-items:flex-start;flex-direction:column}.cms-summary{grid-template-columns:1fr 1fr}.cms-toolbar{align-items:flex-start;flex-direction:column}.cms-add{margin-left:0}.cms-list article{grid-template-columns:42px 1fr auto;gap:10px}.cms-entry-meta{display:none}.cms-editor-grid{grid-template-columns:1fr}.cms-modal{padding:0}.cms-modal>form{max-height:100vh;min-height:100vh;padding:24px}.cms-modal footer{bottom:-24px;margin:22px -24px -24px;padding:14px 24px;grid-template-columns:auto 1fr auto}.cms-modal footer>span{display:none}.cms-modal footer button:not(.cms-delete):not(.cms-save){display:none}}

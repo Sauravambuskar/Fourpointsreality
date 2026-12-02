@@ -16,3 +16,8 @@
 .DS_Store
 Thumbs.db
 *.tsbuildinfo
+
+# local visual QA captures
+/.qa
+.vercel
+/supabase/.temp
