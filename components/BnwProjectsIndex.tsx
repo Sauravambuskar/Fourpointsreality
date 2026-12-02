@@ -29,6 +29,7 @@ export default function BnwProjectsIndex({ projects }: { projects: readonly Feat
         source: "featured-projects-page",
         consent_contact: data.get("consent_contact") === "on",
         consent_privacy: data.get("consent_privacy") === "on",
+        website: String(data.get("website") || ""),
       });
       setSubmitted(true);
     } catch (reason) {
@@ -91,7 +92,7 @@ export default function BnwProjectsIndex({ projects }: { projects: readonly Feat
                 </select>
                 <textarea name="message" placeholder="Tell us what you would like to know" />
                 <LeadConsent dark />
-                {error && <p className="bnw-form-error">{error}</p>}
+                {error && <p className="bnw-form-error" role="alert">{error}</p>}
                 <button type="submit" className="bnw-btn bnw-btn-primary" disabled={submitting}>{submitting ? "Sending…" : "Request Project Details"}</button>
               </form>
             )}

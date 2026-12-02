@@ -49,6 +49,7 @@ function LeadPanel({ project }: { project: FeaturedProject }) {
         source: "bnw-project-form",
         consent_contact: data.get("consent_contact") === "on",
         consent_privacy: data.get("consent_privacy") === "on",
+        website: String(data.get("website") || ""),
       });
       setSubmitted(true);
     } catch (reason) {
@@ -82,7 +83,7 @@ function LeadPanel({ project }: { project: FeaturedProject }) {
               </select>
               <textarea name="message" placeholder="Tell us what you are looking for" />
               <LeadConsent dark />
-              {error && <p className="bnw-form-error">{error}</p>}
+              {error && <p className="bnw-form-error" role="alert">{error}</p>}
               <button type="submit" className="bnw-btn bnw-btn-primary" disabled={submitting}>{submitting ? "Sending…" : "Request Details"}</button>
             </form>
           </>

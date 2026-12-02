@@ -58,6 +58,7 @@ export function BrochureGate({ pdfUrl, projectName, className, label = "Download
         source: "brochure-gate",
         consent_contact: data.get("consent_contact") === "on",
         consent_privacy: data.get("consent_privacy") === "on",
+        website: String(data.get("website") || ""),
       });
       const download = document.createElement("a");
       download.href = pdfUrl;

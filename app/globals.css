@@ -172,6 +172,7 @@ a:hover .arrow, button:hover .arrow { transform: translate(3px,-3px); }
 .lead-consent label span { position: static!important; transform: none!important; color: inherit!important; font-size: inherit!important; letter-spacing: 0!important; text-transform: none!important; }
 .lead-consent input { width: 14px!important; height: 14px; margin-top: 2px; padding: 0!important; accent-color: var(--champagne); flex: 0 0 auto; }
 .lead-consent a { text-decoration: underline; text-underline-offset: 2px; }
+.lead-consent .lead-honeypot { position: absolute!important; left: -10000px!important; width: 1px!important; height: 1px!important; overflow: hidden!important; }
 .lead-form-error { margin: 5px 0 15px; color: #9b3d36; font-size: .75rem; }
 .submit-button:disabled { cursor: wait; opacity: .6; }
 

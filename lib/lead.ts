@@ -7,6 +7,7 @@ export interface LeadPayload {
   source?: string;
   consent_contact: boolean;
   consent_privacy: boolean;
+  website?: string;
 }
 
 function attribution() {
@@ -23,12 +24,20 @@ function attribution() {
 }
 
 export async function submitLead(payload: LeadPayload) {
-  const response = await fetch("/api/leads", {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ ...payload, ...attribution() }),
-  });
-  const result = (await response.json()) as { ok?: boolean; error?: string };
-  if (!response.ok) throw new Error(result.error || "We could not send your enquiry.");
-  return result;
+  try {
+    const response = await fetch("/api/leads", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ ...payload, ...attribution() }),
+      cache: "no-store",
+    });
+    const result = await response.json().catch(() => ({})) as { ok?: boolean; error?: string };
+    if (!response.ok || result.ok !== true) {
+      throw new Error(result.error || "We could not send your enquiry. Please try again.");
+    }
+    return result;
+  } catch (reason) {
+    if (reason instanceof Error && reason.message !== "Failed to fetch") throw reason;
+    throw new Error("We could not connect. Check your internet connection and try again.");
+  }
 }

@@ -152,6 +152,7 @@ export function ContactPageView({
         source: "fourpoints-contact",
         consent_contact: data.get("consent_contact") === "on",
         consent_privacy: data.get("consent_privacy") === "on",
+        website: String(data.get("website") || ""),
       });
       setSubmitted(true);
     } catch (reason) {
@@ -179,7 +180,7 @@ export function ContactPageView({
               <label><span>Project of interest</span><select required name="interest" defaultValue=""><option value="" disabled>Select a BNW project</option>{projects.map((project) => <option key={project.slug} value={project.name}>{project.name}</option>)}</select></label>
               <label className="fp-message-field"><span>Requirement</span><textarea name="message" rows={4} /></label>
               <LeadConsent />
-              {error && <p className="lead-form-error">{error}</p>}
+              {error && <p className="lead-form-error" role="alert">{error}</p>}
               <button className="submit-button" type="submit" disabled={submitting}>{submitting ? "Sending…" : <>Send enquiry <ArrowIcon className="arrow" /></>}</button>
             </>}
           </form>
