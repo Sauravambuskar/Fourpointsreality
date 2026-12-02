@@ -71,7 +71,6 @@ const clients = [
   { name: "ABIL Group", role: "Real estate client", logo: "/images/clients/abil.webp", logoClass: "abilLogo" },
   { name: "Malpani Group", role: "Real estate client", logo: "/images/clients/malpani.png", logoClass: "malpaniLogo" },
   { name: "Kirloskar Group", role: "Corporate client", logo: "/images/clients/kirloskar.jpg", logoClass: "kirloskarLogo" },
-  { name: "BMW", role: "Global brand", mark: "BMW", markClass: "bmwMark" },
   { name: "BNW Developments", role: "Development partner", logo: "/media/brand/bnw-logo.png", logoClass: "bnwLogo" },
   { name: "Radisson Blu", role: "Hospitality brand", mark: "Radisson", submark: "BLU", markClass: "radissonMark" },
   { name: "Taj", role: "Hospitality brand", mark: "TAJ", markClass: "tajMark" },

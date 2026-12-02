@@ -128,7 +128,7 @@
 
 .clientGrid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1px;
   padding: 1px;
   background: rgba(255, 255, 255, 0.22);
@@ -213,13 +213,6 @@
 .clientWordmark strong,
 .clientWordmark small {
   display: block;
-}
-
-.bmwMark strong {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: clamp(2.2rem, 3vw, 3.65rem);
-  font-weight: 800;
-  letter-spacing: 0.02em;
 }
 
 .radissonMark strong {
