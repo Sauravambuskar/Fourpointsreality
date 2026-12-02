@@ -129,16 +129,43 @@
 .lead-consent-dark input { accent-color: var(--bnw-gold); }
 .bnw-lead-form .lead-consent input { min-height: 14px!important; border: 0; padding: 0; }
 .bnw-form-error { margin: 0; color: #f28b82; font-size: 12px; }
-.bnw-gate { position: fixed; z-index: 200; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(0,0,0,.78); backdrop-filter: blur(8px); }
-.bnw-gate>form { width: min(100%,470px); max-height: 92vh; overflow-y: auto; padding: 30px; border: 1px solid rgba(217,180,92,.35); background: #0c0b08; color: var(--bnw-paper); font-family: "BNW Inter",Arial,sans-serif; box-shadow: 0 24px 90px rgba(0,0,0,.45); }
-.bnw-gate>form>div:first-child { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
-.bnw-gate>form>div:first-child span { color: var(--bnw-gold); font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
-.bnw-gate h2 { margin: 12px 0 5px; color: #fff; font-family: "BNW Cormorant",Georgia,serif; font-size: 34px; line-height: 1; }
-.bnw-gate>form>div:first-child p { margin: 0; color: var(--bnw-gold-soft); font-size: 13px; }
-.bnw-gate>form>div:first-child button { border: 0; background: transparent; color: #fff; font-size: 25px; cursor: pointer; }
-.bnw-gate>form>input { width: 100%; margin-bottom: 12px; padding: 13px; border: 1px solid rgba(217,180,92,.28); outline: 0; background: rgba(255,255,255,.04); color: #fff; font: inherit; }
-.bnw-gate>form>input:focus { border-color: var(--bnw-gold); }
-.bnw-gate .bnw-btn { width: 100%; margin-top: 8px; }
+.bnw-gate {
+  --bnw-paper: #f6f1e7;
+  --bnw-muted: #c9bea8;
+  --bnw-gold: #d9b45c;
+  --bnw-gold-soft: #f0d58b;
+  position: fixed;
+  z-index: 500;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0,0,0,.84);
+  backdrop-filter: blur(10px);
+}
+.bnw-gate>form { width: min(100%,590px); max-height: calc(100svh - 40px); overflow-y: auto; padding: clamp(24px,4vw,40px); border: 1px solid rgba(217,180,92,.62); background: #0c0b08; color: var(--bnw-paper); font-family: "BNW Inter",Arial,sans-serif; box-shadow: 0 24px 90px rgba(0,0,0,.7); }
+.bnw-gate-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 14px; }
+.bnw-gate-head span { color: var(--bnw-gold); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.bnw-gate h2 { max-width: 12ch; margin: 12px 0 7px; color: #fffdf7; font-family: "BNW Cormorant",Georgia,serif; font-size: clamp(36px,5vw,48px); font-weight: 600; line-height: .96; }
+.bnw-gate-head p { margin: 0; color: var(--bnw-gold-soft); font-size: 16px; line-height: 1.5; }
+.bnw-gate-close { display: grid; flex: 0 0 auto; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid rgba(217,180,92,.5); background: #17140e; color: #fffdf7; font-size: 30px; line-height: 1; cursor: pointer; }
+.bnw-gate-close:hover,.bnw-gate-close:focus-visible { border-color: var(--bnw-gold-soft); background: var(--bnw-gold); color: #121008; outline: none; }
+.bnw-gate-note { margin: 0 0 22px; color: var(--bnw-muted); font-size: 14px; line-height: 1.55; }
+.bnw-gate-field { margin-bottom: 14px; }
+.bnw-gate-field label { display: block; margin-bottom: 7px; color: #f6f1e7; font-size: 14px; font-weight: 700; }
+.bnw-gate-field input { width: 100%; min-height: 54px; padding: 0 16px; border: 1px solid rgba(217,180,92,.52); border-radius: 0; outline: 0; background: #171610; color: #fffdf7; font: 16px "BNW Inter",Arial,sans-serif; }
+.bnw-gate-field input::placeholder { color: #938875; opacity: 1; }
+.bnw-gate-field input:hover { border-color: rgba(240,213,139,.72); }
+.bnw-gate-field input:focus { border-color: var(--bnw-gold-soft); box-shadow: 0 0 0 2px rgba(217,180,92,.22); }
+.bnw-gate .lead-consent { gap: 12px; margin: 18px 0; }
+.bnw-gate .lead-consent label { gap: 12px; color: #ded4c0; font-size: 14px; line-height: 1.5; cursor: pointer; }
+.bnw-gate .lead-consent input { width: 19px!important; height: 19px; margin-top: 1px; accent-color: var(--bnw-gold); cursor: pointer; }
+.bnw-gate .lead-consent a { color: var(--bnw-gold-soft); font-weight: 700; }
+.bnw-gate .lead-consent a:hover,.bnw-gate .lead-consent a:focus-visible { color: #fffdf7; }
+.bnw-gate .bnw-form-error { margin: 0 0 14px; padding: 11px 13px; border-left: 3px solid #ff8f86; background: rgba(255,143,134,.1); color: #ffd1cd; font-size: 14px; line-height: 1.45; }
+.bnw-gate .bnw-btn { width: 100%; min-height: 54px; margin-top: 4px; border-color: var(--bnw-gold); background: var(--bnw-gold); color: #151008!important; cursor: pointer; }
+.bnw-gate .bnw-btn:hover,.bnw-gate .bnw-btn:focus-visible { border-color: var(--bnw-gold-soft); background: var(--bnw-gold-soft); color: #151008!important; outline: 2px solid #fffdf7; outline-offset: 2px; }
+.bnw-gate .bnw-btn:disabled { cursor: wait; opacity: .72; }
 .bnw-form-success { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 330px; }
 .bnw-form-success > span { display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 18px; border: 1px solid var(--bnw-gold); border-radius: 50%; color: var(--bnw-gold-soft); }
 
