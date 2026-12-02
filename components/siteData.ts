@@ -218,11 +218,3 @@ export const projects: readonly FeaturedProject[] = [
 ] as const;
 
 export const getProject = (slug: string) => projects.find((project) => project.slug === slug);
-
-export const testimonials = [
-  { quote: "FourPoints made the entire property search feel considered rather than complicated.", highlight: "considered rather than complicated", name: "Aarav Mehta", role: "Homebuyer", company: "Residential Advisory", rating: 5, background: "#f2e890", textColor: "#33321f", highlightColor: "#fff8cb" },
-  { quote: "Their approach helped us understand the property beyond the brochure and make a confident decision.", highlight: "beyond the brochure", name: "Riya Shah", role: "Property Investor", company: "Investment Advisory", rating: 5, background: "#dcd5ef", textColor: "#352d48", highlightColor: "#f3ecff" },
-  { quote: "Clear communication, thoughtful options and a very smooth experience from the first visit to closing.", highlight: "thoughtful options", name: "Kabir Deshmukh", role: "Landowner, Maharashtra", company: "Land Development", rating: 5, background: "#d6e3cb", textColor: "#293b26", highlightColor: "#eef6e5" },
-  { quote: "The team understood what our business needed and found a commercial space that genuinely supports our next phase.", highlight: "genuinely supports our next phase", name: "Ananya Kulkarni", role: "Business Owner", company: "Commercial Leasing", rating: 5, background: "#f2d9cd", textColor: "#493128", highlightColor: "#fff0e8" },
-  { quote: "We always knew where the process stood. That clarity made a complex development decision feel manageable.", highlight: "clarity", name: "Vikram Patil", role: "Developer, Maharashtra", company: "Development Advisory", rating: 5, background: "#cbddeb", textColor: "#263948", highlightColor: "#eaf5ff" },
-];
