@@ -10,7 +10,6 @@ import VariableFontHoverByLetter from "./fancy/text/variable-font-hover-by-lette
 import { ClientsPanel, DecisionSplit } from "./EditorialInteractions";
 import { ArrowIcon } from "./ArrowIcon";
 import { projects, type FeaturedProject } from "./siteData";
-import { SmoothCursor } from "./ui/smooth-cursor";
 import { SiteFooter, SiteHeader } from "./SiteChrome";
 import { LeadConsent } from "./LeadConsent";
 import { submitLead } from "@/lib/lead";
@@ -128,7 +127,7 @@ export default function HomeExperience({
   };
 
   return <div ref={root} id="top">
-    <SmoothCursor /><Preloader /><SiteHeader />
+    <Preloader /><SiteHeader />
     <main>
       <section className="hero">
         <div className="hero-media"><Image src="/media/projects/orvessa-v3.png" alt="Orvessa Residences in Al Furjan, Dubai at sunset" fill priority sizes="100vw" /></div>
@@ -145,7 +144,7 @@ export default function HomeExperience({
         <div className="intro-grid">
           <div><h2 className="display reveal">{legacyText("approachTitle", "The FourPoints approach to real estate.", "A clearer way to discover Dubai property.")}</h2><p className="lede reveal">{legacyText("approachCopy", "We bring architecture, light, location and long-term value together to offer property guidance with a clear point of view.", "We compare location, developer quality, design, payment structure and long-term potential so every Dubai property decision begins with the full picture.")}</p></div>
         </div>
-        <div className="intro-media image-reveal" data-cursor="VIEW"><Image src="/media/projects/orvessa-residences/02-residences.webp" alt="Rooftop pool and Dubai skyline at Orvessa Residences in Al Furjan" fill sizes="(max-width: 768px) 100vw, 78vw" style={{ objectPosition: "center top" }} /></div>
+        <div className="intro-media image-reveal"><Image src="/media/projects/orvessa-residences/02-residences.webp" alt="Rooftop pool and Dubai skyline at Orvessa Residences in Al Furjan" fill sizes="(max-width: 768px) 100vw, 78vw" style={{ objectPosition: "center top" }} /></div>
       </section>
 
       <InternationalCollection projects={initialProjects} />

@@ -30,12 +30,6 @@
 }
 
 * { box-sizing: border-box; }
-html.has-smooth-cursor,
-html.has-smooth-cursor * { cursor: none !important; }
-html.has-smooth-cursor [data-native-cursor],
-html.has-smooth-cursor [data-native-cursor] * { cursor: auto !important; }
-html.has-smooth-cursor [data-native-cursor] [role="slider"][data-compare-direction="horizontal"] { cursor: ew-resize !important; }
-html.has-smooth-cursor [data-native-cursor] [role="slider"][data-compare-direction="vertical"] { cursor: ns-resize !important; }
 html { scroll-behavior: smooth; background: var(--cream); }
 html.is-loading,
 html.is-loading body { overflow: hidden; }
@@ -212,7 +206,7 @@ a:hover .arrow, button:hover .arrow { transform: translate(3px,-3px); }
 .fp-global-destination { position: relative; min-height: 710px; display: flex; align-items: flex-end; color: white; }
 .fp-global-destination>img { object-fit: cover; }
 .fp-global-destination::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(9,9,7,.82),rgba(9,9,7,.15)); }
-.fp-global-destination .shell { position: relative; z-index: 2; width: 100%; padding-bottom: 90px; }
+.fp-global-destination .shell { position: relative; z-index: 2; padding-bottom: 90px; }
 .fp-global-destination h2 { max-width: 850px; }
 .fp-global-destination p { max-width: 520px; color: #ddd5c3; line-height: 1.7; }
 .contact-form label:focus-within { border-color: var(--champagne); box-shadow: 0 1px 0 var(--champagne); }
@@ -293,7 +287,8 @@ a:hover .arrow, button:hover .arrow { transform: translate(3px,-3px); }
   .shell { width: calc(100% - 36px); }
   .fp-global-collection { padding-top: 90px; }
   .fp-global-head { grid-template-columns: 1fr; gap: 35px; margin-bottom: 48px; }
-  .fp-global-head h2,.fp-global-destination h2 { font-size: clamp(3rem,13vw,4.4rem); }
+  .fp-global-head h2 { font-size: clamp(3rem,13vw,4.4rem); }
+  .fp-global-destination h2 { max-width: 100%; font-size: clamp(1.9rem,11.8vw,4.4rem); }
   .fp-global-grid { grid-template-columns: 1fr; padding-bottom: 80px; }
   .fp-global-card-media { min-height: 72vw; }
   .fp-global-card-body { padding: 28px 24px 25px; }
