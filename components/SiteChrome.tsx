@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { ArrowIcon } from "./ArrowIcon";
 import { projects } from "./siteData";
 
@@ -48,6 +48,9 @@ const primaryLinks = [
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
   const [navProjects, setNavProjects] = useState(projects.map(({ slug, name, area }) => ({ slug, name, area })));
 
   useEffect(() => {
@@ -66,6 +69,38 @@ export function SiteHeader() {
       })
       .catch(() => undefined);
   }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    const handleMenuKeys = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const menu = document.getElementById("mobile-navigation");
+      const focusable = Array.from(menu?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])") || []);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleMenuKeys);
+    requestAnimationFrame(() => closeButtonRef.current?.focus());
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleMenuKeys);
+      menuButtonRef.current?.focus();
+    };
+  }, [open]);
 
   return (
     <>
@@ -100,10 +135,12 @@ export function SiteHeader() {
           <Link className="header-cta" href="/contact">Schedule a visit <ArrowIcon className="arrow" /></Link>
         </div>
         <button
+          ref={menuButtonRef}
           className="menu-button"
           onClick={() => setOpen(true)}
           aria-label="Open navigation"
           aria-expanded={open}
+          aria-controls="mobile-navigation"
         >
           <span />
           <span />
@@ -113,23 +150,27 @@ export function SiteHeader() {
       <AnimatePresence>
         {open && (
           <motion.div
+            id="mobile-navigation"
             className="mobile-menu"
-            initial={{ y: "-100%" }}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
+            initial={reduceMotion ? false : { y: "-100%" }}
             animate={{ y: 0 }}
             exit={{ y: "-100%" }}
-            transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: reduceMotion ? 0 : 0.65, ease: [0.76, 0, 0.24, 1] }}
           >
             <div className="mobile-menu-top">
               <BrandLogo />
-              <button onClick={() => setOpen(false)} aria-label="Close navigation">
+              <button ref={closeButtonRef} onClick={() => setOpen(false)} aria-label="Close navigation">
                 Close
               </button>
             </div>
             <nav aria-label="Mobile navigation">
               <motion.div
-                initial={{ y: 30, opacity: 0 }}
+                initial={reduceMotion ? false : { y: 30, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.12 }}
+                transition={{ delay: reduceMotion ? 0 : 0.12 }}
               >
                 <Link href="/" onClick={() => setOpen(false)}>
                   Home
@@ -137,9 +178,9 @@ export function SiteHeader() {
               </motion.div>
               <motion.div
                 className="mobile-project-links"
-                initial={{ y: 30, opacity: 0 }}
+                initial={reduceMotion ? false : { y: 30, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.16 }}
+                transition={{ delay: reduceMotion ? 0 : 0.16 }}
               >
                 <Link className="mobile-main-link" href="/projects" onClick={() => setOpen(false)}>
                   Projects
@@ -159,17 +200,17 @@ export function SiteHeader() {
               {primaryLinks.map((item, index) => (
                 <motion.div
                   key={item.label}
-                  initial={{ y: 30, opacity: 0 }}
+                  initial={reduceMotion ? false : { y: 30, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
-                  transition={{ delay: 0.22 + index * 0.06 }}
+                  transition={{ delay: reduceMotion ? 0 : 0.22 + index * 0.06 }}
                 >
                   <Link href={item.href} onClick={() => setOpen(false)}>
                     {item.label}
                   </Link>
                 </motion.div>
               ))}
-              <motion.div initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.4 }}>
-                <Link href="/projects#brochures" onClick={() => setOpen(false)}>Project brochures</Link>
+              <motion.div initial={reduceMotion ? false : { y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: reduceMotion ? 0 : 0.4 }}>
+                <Link className="mobile-brochure-link" href="/projects#brochures" onClick={() => setOpen(false)}>View project brochures</Link>
               </motion.div>
             </nav>
             <p>India · Dubai and Ras Al Khaimah, UAE</p>

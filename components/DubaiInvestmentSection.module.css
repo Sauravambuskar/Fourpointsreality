@@ -162,7 +162,7 @@
 @media (max-width: 680px) {
   .section { padding: 125px 0 110px; }
   .header { gap: 38px; padding-bottom: 48px; }
-  .header h2 { font-size: clamp(3.5rem, 17vw, 5.4rem); }
+  .header h2 { font-size: var(--size-section-heading-mobile); line-height: .98; }
   .introduction { margin-left: 0; }
   .grid { grid-template-columns: 1fr; }
   .featured { grid-column: auto; min-height: 390px; }

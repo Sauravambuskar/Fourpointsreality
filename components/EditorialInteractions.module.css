@@ -533,7 +533,8 @@
   .stackHeading h2,
   .choreographyIntro h2,
   .splitHeading h2 {
-    font-size: clamp(2.75rem, 10.8vw, 4rem);
+    font-size: var(--size-section-heading-mobile);
+    line-height: 0.98;
   }
 
   .stackItem {
@@ -560,7 +561,8 @@
   }
 
   .stackCopy h3 {
-    font-size: clamp(2rem, 8.7vw, 3.2rem);
+    font-size: var(--size-card-heading-mobile);
+    line-height: 1;
   }
 
   .stackCopy p {
@@ -577,7 +579,8 @@
   }
 
   .compareHeading h2 {
-    font-size: clamp(2.65rem, 10.8vw, 4rem);
+    font-size: var(--size-section-heading-mobile);
+    line-height: 0.98;
   }
 
   .compareHeading div > p {
@@ -607,7 +610,8 @@
   }
 
   .clientsHeading h2 {
-    font-size: clamp(2.65rem, 10.8vw, 4rem);
+    font-size: var(--size-section-heading-mobile);
+    line-height: 0.98;
   }
 
   .clientGrid {
@@ -633,7 +637,8 @@
   }
 
   .choreographyCaption h2 {
-    font-size: clamp(2.65rem, 10vw, 3.8rem);
+    font-size: var(--size-section-heading-mobile);
+    line-height: 0.98;
   }
 
   .splitSection {
