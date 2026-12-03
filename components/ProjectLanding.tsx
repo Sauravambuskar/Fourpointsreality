@@ -11,8 +11,9 @@ import { BrochureGate } from "./BrochureGate";
 export function BnwHeader() {
   return (
     <nav className="bnw-nav">
+      <a href="#main-content" className="bnw-skip-link">Skip to content</a>
       <Link href="/" aria-label="Return to FourPoints Realty">
-        <img src="/media/brand/bnw-logo.png" alt="BNW Developments" className="bnw-brand-logo" />
+        <img src="/media/brand/bnw-logo.png" alt="BNW Developments" className="bnw-brand-logo" width="200" height="184" />
       </Link>
       <a href="#contact" className="bnw-nav-action">Get Details</a>
     </nav>
@@ -22,7 +23,7 @@ export function BnwHeader() {
 export function BnwFooter() {
   return (
     <footer className="bnw-footer">
-      <img src="/media/brand/bnw-logo.png" alt="BNW Developments" className="bnw-brand-logo" />
+      <img src="/media/brand/bnw-logo.png" alt="BNW Developments" className="bnw-brand-logo" width="200" height="184" loading="lazy" />
       <p>Featured BNW Developments project information presented through FourPoints Realty.</p>
       <Link href="/cookie-policy">Cookie policy</Link>
     </footer>
@@ -63,7 +64,7 @@ function LeadPanel({ project }: { project: FeaturedProject }) {
     <div className="bnw-lead-panel" id="contact">
       <div className="bnw-form-card">
         {submitted ? (
-          <div className="bnw-form-success">
+          <div className="bnw-form-success" role="status" aria-live="polite">
             <span>✓</span>
             <h2>Thank you.</h2>
             <p>Your request for {project.name} has been received.</p>
@@ -74,14 +75,14 @@ function LeadPanel({ project }: { project: FeaturedProject }) {
             <h2>Request {project.name} availability</h2>
             <p>Receive current prices, floor plans, payment options and residence availability.</p>
             <form className="bnw-lead-form" onSubmit={submit}>
-              <input required name="name" placeholder="Full name" autoComplete="name" />
-              <input required type="email" name="email" placeholder="Email address" autoComplete="email" />
-              <input required type="tel" name="phone" placeholder="Phone number" autoComplete="tel" />
-              <select required name="interest" defaultValue="">
+              <input required name="name" aria-label="Full name" placeholder="Full name" autoComplete="name" />
+              <input required type="email" name="email" aria-label="Email address" placeholder="Email address" autoComplete="email" spellCheck={false} />
+              <input required type="tel" name="phone" aria-label="Phone number" placeholder="Phone number" autoComplete="tel" />
+              <select required name="interest" aria-label="Residence type" defaultValue="">
                 <option value="" disabled>Residence type</option>
                 {project.residenceTypes.map((item) => <option key={item}>{item}</option>)}
               </select>
-              <textarea name="message" placeholder="Tell us what you are looking for" />
+              <textarea name="message" aria-label="Enquiry details" placeholder="Tell us what you are looking for" />
               <LeadConsent dark />
               {error && <p className="bnw-form-error" role="alert">{error}</p>}
               <button type="submit" className="bnw-btn bnw-btn-primary" disabled={submitting}>{submitting ? "Sending…" : "Request Details"}</button>
@@ -97,10 +98,10 @@ export default function ProjectLanding({ project }: { project: FeaturedProject }
   return (
     <div className="bnw-site">
       <BnwHeader />
-      <main>
+      <main id="main-content">
         <section className="bnw-project-hero">
           <div className="bnw-hero-visual" aria-hidden="true">
-            <img className="bnw-hero-backdrop" src={project.heroImage || project.image} alt="" style={{ objectPosition: project.heroPosition || "center" }} />
+            <img className="bnw-hero-backdrop" src={project.heroImage || project.image} alt="" width="1600" height="1200" fetchPriority="high" style={{ objectPosition: project.heroPosition || "center" }} />
           </div>
           <div className="bnw-hero-copy">
             <div className="bnw-eyebrow">{project.area}</div>
@@ -133,7 +134,7 @@ export default function ProjectLanding({ project }: { project: FeaturedProject }
           <p className="bnw-disclaimer">Prices, returns and completion dates are indicative and not guaranteed. Buyers should independently verify all commercial and legal information.</p>
         </section>
 
-        <section className="bnw-section">
+        <section className="bnw-section" id="overview">
           <div className="bnw-overview-grid">
             <div>
               <div className="bnw-label">Project Overview</div>
@@ -156,7 +157,7 @@ export default function ProjectLanding({ project }: { project: FeaturedProject }
           <div className={`bnw-gallery${project.gallery.length <= 2 ? " bnw-gallery-compact" : ""}`}>
             {project.gallery.map((image) => (
               <a key={image.src} href={image.src} target="_blank" rel="noreferrer" className="bnw-gallery-item">
-                <img src={image.src} alt={image.alt} loading="lazy" />
+                <img src={image.src} alt={image.alt} width="1600" height="1000" loading="lazy" />
               </a>
             ))}
           </div>

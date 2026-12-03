@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { FormEvent, useState } from "react";
 import { BnwFooter, BnwHeader } from "./ProjectLanding";
 import { BrochureGate } from "./BrochureGate";
@@ -42,12 +43,21 @@ export default function BnwProjectsIndex({ projects }: { projects: readonly Feat
   return (
     <div className="bnw-site">
       <BnwHeader />
-      <main>
+      <main id="main-content">
         <section className="bnw-index-hero">
-          <div className="bnw-eyebrow">Featured Portfolio</div>
-          <h1>Distinctive addresses.<br /><span>Considered opportunities.</span></h1>
-          <p>Explore selected BNW Developments residences across Dubai and Ras Al Khaimah.</p>
-          <div className="bnw-index-hero-actions"><a href="#brochures" className="bnw-btn bnw-btn-secondary">Download Brochures</a><a href="#contact" className="bnw-btn bnw-btn-primary">Get Details</a></div>
+          <div className="bnw-index-hero-copy">
+            <div className="bnw-eyebrow">Featured Portfolio</div>
+            <h1>Distinctive addresses.<br /><span>Considered opportunities.</span></h1>
+            <p>Explore selected BNW Developments residences across Dubai and Ras Al Khaimah.</p>
+            <div className="bnw-index-hero-actions"><a href="#brochures" className="bnw-btn bnw-btn-secondary">Download Brochures</a><a href="#contact" className="bnw-btn bnw-btn-primary">Get Details</a></div>
+          </div>
+          <div className="bnw-index-hero-visual" aria-hidden="true">
+            {projects.slice(0, 3).map((project, index) => (
+              <span key={project.slug}>
+                <Image src={project.image} alt="" fill priority={index === 0} sizes="(max-width: 980px) 92vw, 48vw" />
+              </span>
+            ))}
+          </div>
         </section>
         <section className="bnw-section bnw-section-alt" id="brochures">
           <div className="bnw-project-list">
@@ -74,7 +84,7 @@ export default function BnwProjectsIndex({ projects }: { projects: readonly Feat
           </div>
           <div className="bnw-form-card">
             {submitted ? (
-              <div className="bnw-form-success">
+              <div className="bnw-form-success" role="status" aria-live="polite">
                 <span>✓</span>
                 <h2>Request received.</h2>
                 <p>A FourPoints advisor will contact you with the relevant project information.</p>
@@ -82,15 +92,15 @@ export default function BnwProjectsIndex({ projects }: { projects: readonly Feat
               </div>
             ) : (
               <form className="bnw-lead-form" onSubmit={submit}>
-                <input required name="name" placeholder="Full name" autoComplete="name" />
-                <input required type="email" name="email" placeholder="Email address" autoComplete="email" />
-                <input required type="tel" name="phone" placeholder="Phone number" autoComplete="tel" />
-                <select required name="project" defaultValue="">
+                <input required name="name" aria-label="Full name" placeholder="Full name" autoComplete="name" />
+                <input required type="email" name="email" aria-label="Email address" placeholder="Email address" autoComplete="email" spellCheck={false} />
+                <input required type="tel" name="phone" aria-label="Phone number" placeholder="Phone number" autoComplete="tel" />
+                <select required name="project" aria-label="Project of interest" defaultValue="">
                   <option value="" disabled>Project of interest</option>
                   {projects.map((project) => <option key={project.slug} value={project.name}>{project.name}</option>)}
                   <option value="All featured projects">Compare all projects</option>
                 </select>
-                <textarea name="message" placeholder="Tell us what you would like to know" />
+                <textarea name="message" aria-label="Enquiry details" placeholder="Tell us what you would like to know" />
                 <LeadConsent dark />
                 {error && <p className="bnw-form-error" role="alert">{error}</p>}
                 <button type="submit" className="bnw-btn bnw-btn-primary" disabled={submitting}>{submitting ? "Sending…" : "Request Project Details"}</button>
