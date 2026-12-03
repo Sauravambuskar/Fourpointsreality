@@ -232,11 +232,24 @@
 .bnw-index-contact-copy p { max-width: 590px; margin: 0; color: #d4cab5; font-size: 15px; line-height: 1.75; }
 .bnw-index-contact .bnw-form-card { max-width: 620px; justify-self: end; }
 
-@media (max-width: 1180px) {
+@media (max-width: 1320px) {
   .bnw-nav-links { display: none; }
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 1320px) {
+  .bnw-project-hero {
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    gap: 28px;
+    padding: 130px 28px 54px;
+  }
+  .bnw-hero-visual { top: 94px; right: 18%; bottom: 28px; left: 18%; }
+  .bnw-hero-copy { max-width: 540px; }
+  .bnw-lead-panel { grid-column: 2; max-width: 540px; }
+  .bnw-project-hero h1 { font-size: clamp(44px,4.6vw,60px); }
+  .bnw-form-card h2 { overflow-wrap: anywhere; }
+}
+
+@media (max-width: 980px) {
   .bnw-project-hero { display: block; min-height: auto; padding: 0 24px 58px; }
   .bnw-hero-visual { position: relative; height: min(68svh,720px); min-height: 500px; margin: 0 -24px; }
   .bnw-hero-visual { inset: auto; border: 0; box-shadow: none; }
