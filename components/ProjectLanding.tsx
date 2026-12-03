@@ -101,7 +101,6 @@ export default function ProjectLanding({ project }: { project: FeaturedProject }
         <section className="bnw-project-hero">
           <div className="bnw-hero-visual" aria-hidden="true">
             <img className="bnw-hero-backdrop" src={project.heroImage || project.image} alt="" style={{ objectPosition: project.heroPosition || "center" }} />
-            <img className="bnw-hero-product" src={project.image} alt="" />
           </div>
           <div className="bnw-hero-copy">
             <div className="bnw-eyebrow">{project.area}</div>
