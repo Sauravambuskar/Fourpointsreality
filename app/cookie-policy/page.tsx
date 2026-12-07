@@ -1,16 +1,34 @@
 import type { Metadata } from "next";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { JsonLd } from "@/components/JsonLd";
+import { createPageMetadata, SITE_URL } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Cookie Policy",
-  description: "How FourPoints Realty uses cookies, browser storage and first-party visit measurement.",
-};
+  description:
+    "How FourPoints Realty uses essential browser storage, optional first-party visit measurement and consent preferences.",
+  path: "/cookie-policy",
+});
 
 export default function CookiePolicyPage() {
   return (
-    <div className="fp-inner-page">
-      <SiteHeader />
-      <main className="policy-page">
+    <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "@id": `${SITE_URL}/cookie-policy#webpage`,
+          url: `${SITE_URL}/cookie-policy`,
+          name: "Cookie Policy",
+          isPartOf: { "@id": `${SITE_URL}/#website` },
+          about: { "@id": `${SITE_URL}/#organization` },
+          dateModified: "2026-12-02",
+          inLanguage: "en",
+        }}
+      />
+      <div className="fp-inner-page">
+        <SiteHeader />
+        <main className="policy-page">
         <header className="policy-hero shell">
           <p className="fp-page-label">Privacy and storage</p>
           <h1>Cookie policy</h1>
@@ -57,12 +75,13 @@ export default function CookiePolicyPage() {
             <section id="changes">
               <h2>Changes and contact</h2>
               <p>We may update this policy when the website’s technology or measurement practices change. The date at the top of this page shows the latest revision.</p>
-              <p>Questions about this policy can be sent to <a href="mailto:hello@fourpointsrealty.example">hello@fourpointsrealty.example</a>.</p>
+              <p>Questions about this policy can be sent through our <a href="/contact">contact page</a>.</p>
             </section>
           </article>
         </div>
-      </main>
-      <SiteFooter />
-    </div>
+        </main>
+        <SiteFooter />
+      </div>
+    </>
   );
 }

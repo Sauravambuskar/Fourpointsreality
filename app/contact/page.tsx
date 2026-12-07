@@ -1,8 +1,17 @@
 import type { Metadata } from "next";
 import { ContactPageView } from "@/components/FourPointsPages";
 import { getPublishedPage, getPublishedProjects } from "@/lib/cms";
+import { JsonLd } from "@/components/JsonLd";
+import { createPageMetadata, SITE_URL } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Contact", description: "Start a private property conversation with FourPoints Realty." };
+export const metadata: Metadata = createPageMetadata({
+  title: "Contact Our Property Advisors",
+  description:
+    "Contact FourPoints Realty to discuss selected Dubai and UAE residences, project information or a property advisory requirement.",
+  path: "/contact",
+  image: "/images/advisory-lifestyle.png",
+  imageAlt: "A FourPoints Realty property consultation",
+});
 
 export const dynamic = "force-dynamic";
 
@@ -11,5 +20,21 @@ export default async function ContactPage() {
     getPublishedPage("contact"),
     getPublishedProjects(),
   ]);
-  return <ContactPageView content={content} projects={projects} />;
+  return (
+    <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          "@id": `${SITE_URL}/contact#webpage`,
+          url: `${SITE_URL}/contact`,
+          name: "Contact FourPoints Realty",
+          isPartOf: { "@id": `${SITE_URL}/#website` },
+          about: { "@id": `${SITE_URL}/#organization` },
+          inLanguage: "en",
+        }}
+      />
+      <ContactPageView content={content} projects={projects} />
+    </>
+  );
 }

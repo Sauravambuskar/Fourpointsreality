@@ -97,6 +97,10 @@
 @keyframes bnw-hero-arrive { from { opacity: .35; transform: scale(1.045); } to { opacity: 1; transform: scale(1); } }
 .bnw-hero-copy, .bnw-lead-panel { position: relative; z-index: 3; min-width: 0; }
 .bnw-hero-copy { width: 100%; max-width: 520px; justify-self: start; padding: clamp(30px,3vw,44px); border: 1px solid rgba(217,180,92,.28); border-left: 3px solid var(--bnw-gold); background: linear-gradient(135deg,rgba(7,7,5,.97),rgba(13,12,9,.94)); box-shadow: 0 28px 80px rgba(0,0,0,.42); backdrop-filter: blur(16px); }
+.bnw-breadcrumbs { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 20px; color: #a99d87; font-size: 9px; font-weight: 700; letter-spacing: .08em; line-height: 1.5; text-transform: uppercase; }
+.bnw-breadcrumbs a { color: var(--bnw-gold-soft); }
+.bnw-breadcrumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.bnw-breadcrumbs span[aria-current="page"] { max-width: 24ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bnw-eyebrow { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 16px; color: var(--bnw-gold-soft); font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
 .bnw-eyebrow::before { width: 34px; height: 1px; background: var(--bnw-gold); content: ""; }
 .bnw-site h1, .bnw-site h2, .bnw-site h3 { font-family: "BNW Cormorant", Georgia, serif; }
@@ -194,6 +198,11 @@
 .bnw-detail-panel ul { margin: 0; padding: 0; list-style: none; }
 .bnw-detail-panel li { padding: 9px 0; border-bottom: 1px solid rgba(217,180,92,.16); color: var(--bnw-muted); font-size: 12px; line-height: 1.5; }
 .bnw-detail-panel li:last-child { padding-bottom: 0; border-bottom: 0; }
+.bnw-guidance-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border-top: 1px solid rgba(217,180,92,.28); border-left: 1px solid rgba(217,180,92,.28); }
+.bnw-guidance-grid article { min-width: 0; padding: clamp(28px,3vw,46px); border-right: 1px solid rgba(217,180,92,.28); border-bottom: 1px solid rgba(217,180,92,.28); background: rgba(8,8,6,.48); }
+.bnw-guidance-grid span { color: var(--bnw-gold); font-family: "BNW Cormorant",Georgia,serif; font-size: 28px; }
+.bnw-guidance-grid h3 { margin: 32px 0 13px; color: var(--bnw-white); font-size: clamp(27px,2.5vw,36px); font-weight: 600; line-height: 1; }
+.bnw-guidance-grid p { margin: 0; color: var(--bnw-muted); font-size: 13px; line-height: 1.72; }
 
 .bnw-gallery { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
 .bnw-gallery-item { display: block; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid rgba(217,180,92,.3); background: var(--bnw-ink); }
@@ -222,7 +231,8 @@
 .bnw-project-list { display: grid; gap: 22px; }
 .bnw-project-card { position: relative; display: grid; grid-template-columns: minmax(320px,.74fr) 1fr; min-height: 440px; overflow: hidden; border: 1px solid rgba(217,180,92,.3); background: #111; transition: transform .25s ease,border-color .25s ease; }
 .bnw-project-card:hover { transform: translateY(-3px); border-color: rgba(217,180,92,.58); }
-.bnw-project-card-media { min-height: 440px; background-color: #111; background-position: center; background-repeat: no-repeat; }
+.bnw-project-card-media { position: relative; min-height: 440px; overflow: hidden; background-color: #111; }
+.bnw-footer-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px 16px; }
 .bnw-project-card-copy { position: relative; display: flex; flex-direction: column; justify-content: center; padding: 42px; background: linear-gradient(135deg,rgba(12,11,8,.98),rgba(22,18,10,.92)); }
 .bnw-project-number { position: absolute; top: 28px; right: 34px; color: rgba(240,213,139,.54); font-family: "BNW Cormorant",Georgia,serif; font-size: 46px; line-height: .9; }
 .bnw-project-tag { width: max-content; margin-bottom: 18px; padding: 8px 10px; border: 1px solid rgba(217,180,92,.45); color: var(--bnw-gold-soft); font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
@@ -272,6 +282,7 @@
   .bnw-section-head { display: block; }
   .bnw-section-head > p { margin-top: 18px; }
   .bnw-overview-grid { grid-template-columns: 1fr; gap: 34px; }
+  .bnw-guidance-grid { grid-template-columns: 1fr; }
   .bnw-brochure-band { grid-template-columns: 1fr; padding: 70px 24px; }
   .bnw-brochure-actions { justify-content: flex-start; }
   .bnw-project-card { grid-template-columns: 1fr; }
@@ -282,6 +293,7 @@
   .bnw-project-card-media { min-height: 300px; }
   .bnw-footer { display: block; text-align: center; }
   .bnw-footer .bnw-brand-logo { margin: 0 auto 18px; }
+  .bnw-footer-links { justify-content: center; margin-top: 16px; }
 }
 
 @media (max-width: 640px) {

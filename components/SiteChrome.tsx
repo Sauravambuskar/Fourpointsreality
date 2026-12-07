@@ -22,7 +22,6 @@ export function BrandLogo({ full = false }: { full?: boolean }) {
             width={2172}
             height={724}
             sizes="(max-width: 767px) 88vw, 420px"
-            unoptimized
           />
         </span>
       ) : (
@@ -33,7 +32,6 @@ export function BrandLogo({ full = false }: { full?: boolean }) {
             width={2098}
             height={650}
             sizes="(max-width: 767px) 170px, 190px"
-            unoptimized
           />
         </span>
       )}
@@ -43,6 +41,7 @@ export function BrandLogo({ full = false }: { full?: boolean }) {
 
 const primaryLinks = [
   { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -229,25 +228,26 @@ export function SiteFooter() {
           <BrandLogo full />
           <div className="footer-address">
             <p>India · United Arab Emirates</p>
-            <a href="mailto:hello@fourpointsrealty.example">hello@fourpointsrealty.example</a>
-            <a href="tel:+919000000000">+91 90000 00000</a>
+            <Link href="/contact">Consultations by appointment</Link>
+            <Link href="/contact#enquiry">Request a call</Link>
           </div>
           <div className="footer-links">
             <Link href="/projects">Projects</Link>
             <Link href="/about">About</Link>
+            <Link href="/services">Services</Link>
             <Link href="/contact">Contact</Link>
             <Link href="/projects#brochures">Project brochures</Link>
+            <Link href="/privacy-policy">Privacy policy</Link>
             <Link href="/cookie-policy">Cookie policy</Link>
           </div>
           <div className="footer-social">
-            <a href="#">Instagram</a>
-            <a href="#">LinkedIn</a>
-            <a href="#">YouTube</a>
+            <Link href="/services">Advisory services</Link>
+            <Link href="/contact">Private consultation</Link>
           </div>
         </div>
         <div className="footer-bottom">
           <span>© 2026 FourPoints Realty</span>
-          <span><Link href="/cookie-policy">Cookie policy</Link> · Thoughtful spaces. Considered living.</span>
+          <span><Link href="/privacy-policy">Privacy policy</Link> · <Link href="/cookie-policy">Cookie policy</Link> · Thoughtful spaces. Considered living.</span>
         </div>
       </div>
     </footer>

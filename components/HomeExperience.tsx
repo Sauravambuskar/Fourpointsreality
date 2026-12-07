@@ -16,14 +16,6 @@ import { submitLead } from "@/lib/lead";
 import { InternationalCollection } from "./InternationalCollection";
 import { DubaiInvestmentSection } from "./DubaiInvestmentSection";
 
-function Logo({ light = false, full = false }: { light?: boolean; full?: boolean }) {
-  return <a href="#top" className={`logo ${light ? "light" : ""} ${full ? "logo-full" : "logo-compact"}`} aria-label="FourPoints Realty home">
-    {full
-      ? <span className="logo-full-frame"><Image src="/images/fourpoints-logo.png" alt="" width={2172} height={724} sizes="(max-width: 767px) 88vw, 420px" unoptimized /></span>
-      : <span className="logo-header-lockup" aria-hidden="true"><Image src="/images/fourpoints-header-logo.png" alt="" width={2098} height={650} sizes="(max-width: 767px) 170px, 190px" unoptimized /></span>}
-  </a>;
-}
-
 function Arrow() { return <ArrowIcon className="arrow" />; }
 
 function MagneticLink({ href, children, outline = false }: { href: string; children: React.ReactNode; outline?: boolean }) {
@@ -34,10 +26,6 @@ function MagneticLink({ href, children, outline = false }: { href: string; child
     gsap.to(ref.current, { x: (event.clientX - rect.left - rect.width / 2) * 0.16, y: (event.clientY - rect.top - rect.height / 2) * 0.16, duration: 0.35 });
   };
   return <a ref={ref} href={href} onMouseMove={move} onMouseLeave={() => gsap.to(ref.current, { x: 0, y: 0, duration: 0.55, ease: "power3.out" })} className={`button ${outline ? "outline" : ""}`}>{children}<Arrow /></a>;
-}
-
-function Preloader() {
-  return <div className="preloader"><div className="preloader-brand"><Logo full /></div><div className="load-line"><i /></div></div>;
 }
 
 export default function HomeExperience({
@@ -65,8 +53,6 @@ export default function HomeExperience({
     window.scrollTo(0, 0);
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
-      document.documentElement.classList.remove("is-loading");
-      document.querySelector(".preloader")?.remove();
       return;
     }
     gsap.registerPlugin(ScrollTrigger);
@@ -88,7 +74,7 @@ export default function HomeExperience({
 
     const context = gsap.context(() => {
       const load = gsap.timeline({ defaults: { ease: "power3.out" } });
-      load.to(".load-line i", { scaleX: 1, duration: 0.9 }).to(".preloader-brand", { y: -12, opacity: 0, duration: 0.55 }, ">-.12").to(".preloader", { yPercent: -100, duration: 0.85, ease: "power4.inOut", onComplete: () => { lenis.scrollTo(0, { immediate: true, force: true }); document.documentElement.classList.remove("is-loading"); } }).from(".hero-media", { scale: 1.18, duration: 1.4 }, "-=.55").from(".hero-word", { yPercent: 115, rotate: 3, stagger: 0.08, duration: 1 }, "-=1").from(".hero-intro > *", { y: 22, opacity: 0, stagger: 0.08, duration: 0.7 }, "-=.7");
+      load.from(".hero-media", { scale: 1.08, duration: 1.05 }).from(".hero-word", { yPercent: 115, rotate: 3, stagger: 0.08, duration: 0.85 }, "-=.8").from(".hero-intro > *", { y: 22, opacity: 0, stagger: 0.08, duration: 0.6 }, "-=.55");
       gsap.to(".hero-media img", { yPercent: 10, scale: 1.06, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
       gsap.to(".hero-content", { yPercent: 24, opacity: 0.25, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
       gsap.utils.toArray<HTMLElement>(".reveal").forEach((el) => gsap.from(el, { y: 60, opacity: 0, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 86%" } }));
@@ -99,7 +85,7 @@ export default function HomeExperience({
       });
       ScrollTrigger.create({ start: 60, onUpdate: (self) => document.querySelector(".site-header")?.classList.toggle("scrolled", self.scroll() > 60) });
     }, root);
-    return () => { context.revert(); cancelAnimationFrame(raf); window.removeEventListener("scroll", syncHeader); document.documentElement.classList.remove("is-loading"); lenis.destroy(); };
+    return () => { context.revert(); cancelAnimationFrame(raf); window.removeEventListener("scroll", syncHeader); lenis.destroy(); };
   }, []);
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
@@ -127,7 +113,7 @@ export default function HomeExperience({
   };
 
   return <div ref={root} id="top">
-    <Preloader /><SiteHeader />
+    <SiteHeader />
     <main>
       <section className="hero">
         <div className="hero-media"><Image src="/media/projects/orvessa-v3.png" alt="Orvessa Residences in Al Furjan, Dubai at sunset" fill priority sizes="100vw" /></div>

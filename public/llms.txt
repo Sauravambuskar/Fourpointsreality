@@ -1,0 +1,19 @@
+# FourPoints Realty
+> Property advisory for selected residences in Dubai and Ras Al Khaimah, UAE.
+
+## Main pages
+- [Home](https://www.fourpointsrealty.in/): FourPoints Realty property advisory overview.
+- [About](https://www.fourpointsrealty.in/about): The FourPoints approach to property guidance.
+- [Services](https://www.fourpointsrealty.in/services): Residential, investment, land development and commercial property advisory.
+- [Projects](https://www.fourpointsrealty.in/projects): Selected BNW Developments residences.
+- [Contact](https://www.fourpointsrealty.in/contact): Enquire about a project or advisory requirement.
+- [Privacy policy](https://www.fourpointsrealty.in/privacy-policy): How enquiry data is collected and used.
+
+## Featured projects
+- [Orvessa Residences](https://www.fourpointsrealty.in/projects/orvessa-residences): Branded residences in Al Furjan, Dubai.
+- [Taj Wellington Mews](https://www.fourpointsrealty.in/projects/taj-wellington-mews): Hotel apartments on Al Marjan Island, Ras Al Khaimah.
+- [Radisson Blu Dubai Central](https://www.fourpointsrealty.in/projects/radisson-blu-dubai-central): Hospitality-led residences in RAK Central.
+- [Tonino Lamborghini Residences](https://www.fourpointsrealty.in/projects/tonino-lamborghini-residences): Waterfront residences on Al Marjan Island.
+
+## Usage note
+Project prices, availability and completion dates are indicative. Buyers should independently verify current commercial and legal information.

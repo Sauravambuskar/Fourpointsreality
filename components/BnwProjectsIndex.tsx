@@ -47,7 +47,7 @@ export default function BnwProjectsIndex({ projects }: { projects: readonly Feat
         <section className="bnw-index-hero">
           <div className="bnw-index-hero-copy">
             <div className="bnw-eyebrow">Featured Portfolio</div>
-            <h1>Distinctive addresses.<br /><span>Considered opportunities.</span></h1>
+            <h1>Dubai and Ras Al Khaimah<br /><span>residences.</span></h1>
             <p>Explore selected BNW Developments residences across Dubai and Ras Al Khaimah.</p>
             <div className="bnw-index-hero-actions"><a href="#brochures" className="bnw-btn bnw-btn-secondary">Download Brochures</a><a href="#contact" className="bnw-btn bnw-btn-primary">Get Details</a></div>
           </div>
@@ -63,7 +63,16 @@ export default function BnwProjectsIndex({ projects }: { projects: readonly Feat
           <div className="bnw-project-list">
             {projects.map((project, index) => (
               <article className="bnw-project-card" key={project.slug}>
-                <Link href={`/projects/${project.slug}`} className="bnw-project-card-media" style={{ backgroundImage: `url('${project.image}')`, backgroundSize: project.imageFit ?? "cover" }} aria-label={`View ${project.name}`} />
+                <Link href={`/projects/${project.slug}`} className="bnw-project-card-media" aria-label={`View ${project.name}`}>
+                  <Image
+                    src={project.image}
+                    alt={`${project.name} in ${project.area}`}
+                    fill
+                    priority={index === 0}
+                    sizes="(max-width: 760px) 100vw, 50vw"
+                    style={{ objectFit: project.imageFit ?? "cover" }}
+                  />
+                </Link>
                 <div className="bnw-project-card-copy">
                   <span className="bnw-project-number">{String(index + 1).padStart(2, "0")}</span>
                   <span className="bnw-project-tag">{project.area}</span>
@@ -74,6 +83,17 @@ export default function BnwProjectsIndex({ projects }: { projects: readonly Feat
                 </div>
               </article>
             ))}
+          </div>
+        </section>
+        <section className="bnw-section bnw-comparison-guide">
+          <div className="bnw-section-head">
+            <div><div className="bnw-label">Compare with context</div><h2>What to review before you shortlist.</h2></div>
+            <p>Use the published details as a starting point, then confirm the current commercial and legal position before making a reservation.</p>
+          </div>
+          <div className="bnw-guidance-grid">
+            <article><span>01</span><h3>Residence and use</h3><p>Compare the plan, intended use, service model and amenities against how you expect to occupy or operate the property.</p></article>
+            <article><span>02</span><h3>Price and payment</h3><p>Request current availability, payment milestones, service charges and every cost relevant to the purchase.</p></article>
+            <article><span>03</span><h3>Documents and delivery</h3><p>Review reservation and sale documents, the developer record and the latest stated completion position with qualified advisers.</p></article>
           </div>
         </section>
         <section className="bnw-index-contact" id="contact">

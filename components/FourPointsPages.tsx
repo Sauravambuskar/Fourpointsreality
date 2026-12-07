@@ -62,7 +62,7 @@ export function AboutPageView({ content = {} }: { content?: Record<string, unkno
     <PageFrame>
       <InnerHero
         label={String(content.label || "About FourPoints")}
-        title={String(content.title || "A clear point of view on property.")}
+        title={String(content.title || "Dubai property advice, guided by a clear point of view.")}
         introduction={String(content.introduction || "FourPoints Realty brings local knowledge, architectural understanding and thoughtful advice to every property decision.")}
         image="/images/story-interior.png"
         imageAlt="Warm contemporary home interior with a garden court"
@@ -81,7 +81,7 @@ export function AboutPageView({ content = {} }: { content?: Record<string, unkno
         </div>
       </section>
       <section className="fp-page-stats shell">
-        <div><strong>12+</strong><span>Years of experience</span></div><div><strong>250+</strong><span>Properties assessed</span></div><div><strong>4</strong><span>Featured projects</span></div><div><strong>96%</strong><span>Client referrals</span></div>
+        <div><strong>Dubai</strong><span>Residential advisory</span></div><div><strong>RAK</strong><span>Selected residences</span></div><div><strong>Land</strong><span>Development guidance</span></div><div><strong>Work</strong><span>Commercial leasing</span></div>
       </section>
       <PageCta title="Let’s make the next move a considered one." />
     </PageFrame>
@@ -101,7 +101,7 @@ export function ServicesPageView() {
     <PageFrame>
       <InnerHero
         label="What we do"
-        title={<>Advice shaped around<br />the decision.</>}
+        title={<>Property advisory for<br />Dubai and the UAE.</>}
         introduction="From finding a home to understanding land or commercial opportunity, our work starts with the question you actually need answered."
         image="/images/advisory-lifestyle.png"
         imageAlt="FourPoints advisors reviewing property plans"
@@ -122,6 +122,14 @@ export function ServicesPageView() {
         <div><Image src="/images/decision-location.png" alt="Property location study" fill sizes="(max-width: 767px) 100vw, 48vw" /></div>
         <blockquote>“The right property decision brings location, use, timing and long-term value into one clear picture.”</blockquote>
       </section>
+      <section className="fp-principles shell">
+        <div className="fp-principles-heading"><p className="fp-page-label">How advisory works</p><h2>A clear process.<br />A considered choice.</h2></div>
+        <div className="fp-principles-list">
+          <article><span>Define the brief</span><p>We clarify your intended use, budget, timing and non-negotiables before reviewing opportunities.</p></article>
+          <article><span>Compare the evidence</span><p>Shortlisted properties are considered across location, developer, plan, payment terms and relevant risks.</p></article>
+          <article><span>Decide with context</span><p>We make the trade-offs visible and help you identify the checks still needed before a commitment.</p></article>
+        </div>
+      </section>
       <PageCta title="Bring us the requirement. We’ll bring it into focus." />
     </PageFrame>
   );
@@ -137,6 +145,10 @@ export function ContactPageView({
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const configuredEmail = String(content.email || "").trim();
+  const configuredPhone = String(content.phone || "").trim();
+  const email = configuredEmail.endsWith(".example") ? "" : configuredEmail;
+  const phone = configuredPhone.replace(/\D/g, "").endsWith("9000000000") ? "" : configuredPhone;
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setSubmitting(true);
@@ -165,10 +177,14 @@ export function ContactPageView({
   return (
     <PageFrame>
       <section className="fp-contact-hero shell">
-        <div><p className="fp-page-label">{String(content.label || "Contact FourPoints")}</p><h1>{String(content.title || "A private introduction to your next address.")}</h1><p>{String(content.introduction || "Tell us what you are considering. We will listen, ask the right questions and help you see the next step clearly.")}</p><Link href="/projects#brochures" className="fp-contact-brochure-link">Project brochures</Link></div>
-        <div className="fp-contact-details"><div><span>Visit</span><p>{String(content.address || "By appointment")}</p></div><div><span>Email</span><a href={`mailto:${String(content.email || "hello@fourpointsrealty.example")}`}>{String(content.email || "hello@fourpointsrealty.example")}</a></div><div><span>Call</span><a href={`tel:${String(content.phone || "+919000000000").replace(/\s/g, "")}`}>{String(content.phone || "+91 90000 00000")}</a></div></div>
+        <div><p className="fp-page-label">{String(content.label || "Contact FourPoints")}</p><h1>{String(content.title || "Speak with a Dubai property advisor.")}</h1><p>{String(content.introduction || "Tell us what you are considering. We will listen, ask the right questions and help you see the next step clearly.")}</p><Link href="/projects#brochures" className="fp-contact-brochure-link">Project brochures</Link></div>
+        <div className="fp-contact-details">
+          <div><span>Visit</span><p>{String(content.address || "Consultations by appointment")}</p></div>
+          <div><span>Email</span>{email ? <a href={`mailto:${email}`}>{email}</a> : <a href="#enquiry">Use the enquiry form</a>}</div>
+          <div><span>Call</span>{phone ? <a href={`tel:${phone.replace(/\s/g, "")}`}>{phone}</a> : <a href="#enquiry">Request a call</a>}</div>
+        </div>
       </section>
-      <section className="fp-contact-body">
+      <section className="fp-contact-body" id="enquiry">
         <div className="shell">
           <div className="fp-contact-image"><Image src="/images/advisory-lifestyle.png" alt="A FourPoints property consultation" fill sizes="(max-width: 767px) 100vw, 48vw" /></div>
           <form className="fp-contact-page-form" onSubmit={submit}>

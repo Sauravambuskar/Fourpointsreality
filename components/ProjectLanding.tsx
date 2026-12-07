@@ -3,6 +3,7 @@
 import type { FormEvent } from "react";
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import type { FeaturedProject } from "./siteData";
 import { submitLead } from "@/lib/lead";
 import { LeadConsent } from "./LeadConsent";
@@ -25,7 +26,14 @@ export function BnwFooter() {
     <footer className="bnw-footer">
       <img src="/media/brand/bnw-logo.png" alt="BNW Developments" className="bnw-brand-logo" width="200" height="184" loading="lazy" />
       <p>Featured BNW Developments project information presented through FourPoints Realty.</p>
-      <Link href="/cookie-policy">Cookie policy</Link>
+      <nav className="bnw-footer-links" aria-label="Project footer navigation">
+        <Link href="/projects">All projects</Link>
+        <Link href="/services">Services</Link>
+        <Link href="/about">About</Link>
+        <Link href="/contact">Contact</Link>
+        <Link href="/privacy-policy">Privacy policy</Link>
+        <Link href="/cookie-policy">Cookie policy</Link>
+      </nav>
     </footer>
   );
 }
@@ -100,10 +108,21 @@ export default function ProjectLanding({ project }: { project: FeaturedProject }
       <BnwHeader />
       <main id="main-content">
         <section className="bnw-project-hero">
-          <div className="bnw-hero-visual" aria-hidden="true">
-            <img className="bnw-hero-backdrop" src={project.heroImage || project.image} alt="" width="1600" height="1200" fetchPriority="high" style={{ objectPosition: project.heroPosition || "center" }} />
+          <div className="bnw-hero-visual">
+            <Image
+              className="bnw-hero-backdrop"
+              src={project.heroImage || project.image}
+              alt={`${project.name} in ${project.area}`}
+              fill
+              priority
+              sizes="(max-width: 760px) 100vw, 42vw"
+              style={{ objectPosition: project.heroPosition || "center" }}
+            />
           </div>
           <div className="bnw-hero-copy">
+            <nav className="bnw-breadcrumbs" aria-label="Breadcrumb">
+              <Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/projects">Projects</Link><span aria-hidden="true">/</span><span aria-current="page">{project.name}</span>
+            </nav>
             <div className="bnw-eyebrow">{project.area}</div>
             <h1>{project.name}</h1>
             {project.brand && <p className="bnw-brand-line">{project.brand} · {project.tagline}</p>}
@@ -146,6 +165,18 @@ export default function ProjectLanding({ project }: { project: FeaturedProject }
               <div className="bnw-detail-panel"><h3>Amenities</h3><ul>{project.amenities.map((item) => <li key={item}>{item}</li>)}</ul></div>
               <div className="bnw-detail-panel bnw-detail-wide"><h3>Location &amp; Connectivity</h3><ul>{project.locationHighlights.map((item) => <li key={item}>{item}</li>)}</ul></div>
             </div>
+          </div>
+        </section>
+
+        <section className="bnw-section bnw-section-alt">
+          <div className="bnw-section-head">
+            <div><div className="bnw-label">Buyer due diligence</div><h2>Before you reserve.</h2></div>
+            <p>Project material is informative, not a substitute for current documents and independent professional advice.</p>
+          </div>
+          <div className="bnw-guidance-grid">
+            <article><span>01</span><h3>Confirm availability</h3><p>Request the current unit list, final price, payment schedule, service-charge position and any applicable fees.</p></article>
+            <article><span>02</span><h3>Review the documents</h3><p>Read the reservation and sale agreements and verify the project, developer and escrow details with qualified advisers.</p></article>
+            <article><span>03</span><h3>Assess the full decision</h3><p>Consider intended use, financing, ongoing costs, completion risk and exit assumptions before committing funds.</p></article>
           </div>
         </section>
 

@@ -92,7 +92,7 @@ export function ClientsPanel() {
               <span className={styles.clientMeta}>{client.role}</span>
               {client.logo ? (
                 <div className={`${styles.clientLogo} ${client.logoClass ? styles[client.logoClass] : ""}`}>
-                  <Image src={client.logo} alt={client.name} fill sizes="(max-width: 767px) 180px, 220px" unoptimized />
+                  <Image src={client.logo} alt={client.name} fill sizes="(max-width: 767px) 180px, 220px" />
                 </div>
               ) : (
                 <div className={`${styles.clientWordmark} ${client.markClass ? styles[client.markClass] : ""}`} aria-label={client.name}>

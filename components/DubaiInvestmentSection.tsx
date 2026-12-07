@@ -17,26 +17,31 @@ const benefits: ReadonlyArray<{
   title: string;
   copy: string;
   icon: IconName;
+  source?: { label: string; href: string };
 }> = [
   {
     title: "Strong market momentum",
-    copy: "A deep, active property market supported by global investor participation, new development and sustained transaction activity.",
+    copy: "Dubai Land Department recorded 270,328 real estate transactions in 2025, with transaction value reaching AED 917 billion.",
     icon: "momentum",
+    source: { label: "Dubai Land Department, 2025 annual review", href: "https://dubailand.gov.ae/en/open-data/research/dubai-real-estate-market-annual-data-review-2025" },
   },
   {
     title: "No personal income tax",
-    copy: "The UAE does not levy income tax on individuals, creating a distinctive environment for international owners.",
+    copy: "The UAE Government states that the country does not levy income tax on individuals. Other taxes and transaction costs can still apply.",
     icon: "tax",
+    source: { label: "UAE Government taxation guidance", href: "https://u.ae/en/information-and-services/finance-and-investment/taxation" },
   },
   {
     title: "Regulated and transparent",
-    copy: "Clear registration, governance and disclosure frameworks continue to strengthen confidence in the market.",
+    copy: "Dubai Land Department records property transactions, while RERA rules cover developers, brokers, escrow accounts and real estate advertising.",
     icon: "shield",
+    source: { label: "Dubai Land Department rules and regulations", href: "https://dubailand.gov.ae/en/about-dubai-land-department/rules-regulations/" },
   },
   {
     title: "World-class infrastructure",
-    copy: "Airports, roads, public transport and ambitious urban planning connect established and emerging districts.",
+    copy: "Dubai's transport network connects established districts, airports and emerging communities through metro, tram, bus and road infrastructure.",
     icon: "infrastructure",
+    source: { label: "Dubai RTA metro and tram network", href: "https://rta.ae/wps/portal/rta/ae/public-transport/metro-stations-map?lang=en" },
   },
   {
     title: "Premium lifestyle",
@@ -45,18 +50,21 @@ const benefits: ReadonlyArray<{
   },
   {
     title: "Residency pathways",
-    copy: "Qualifying property investors may be eligible for long-term UAE residency, subject to current requirements.",
+    copy: "The UAE Government lists qualifying real estate investors among Golden Visa categories, subject to current investment and eligibility requirements.",
     icon: "residency",
+    source: { label: "UAE Government Golden Visa guidance", href: "https://u.ae/en/information-and-services/visa-and-emirates-id/residence-visas/golden-visa" },
   },
   {
     title: "Global location",
-    copy: "Dubai sits within easy reach of major markets across Asia, Europe and Africa, with extensive air connectivity.",
+    copy: "Dubai sits between major markets across Asia, Europe and Africa, supported by extensive international air connectivity.",
     icon: "location",
+    source: { label: "Visit Dubai destination overview", href: "https://www.visitdubai.com/en/explore-dubai/about-dubai" },
   },
   {
     title: "Tourism-led demand",
-    copy: "A year-round visitor economy supports hospitality, short-stay and lifestyle-focused property segments.",
+    copy: "Dubai's visitor economy and international airport traffic support hospitality, short-stay and lifestyle-led property segments.",
     icon: "tourism",
+    source: { label: "Visit Dubai essential guide", href: "https://www.visitdubai.com/en/articles/essential-guide-to-dubai" },
   },
   {
     title: "A city for every season",
@@ -102,12 +110,13 @@ export function DubaiInvestmentSection() {
               <div>
                 <h3>{benefit.title}</h3>
                 <p>{benefit.copy}</p>
+                {benefit.source && <a className={styles.sourceLink} href={benefit.source.href} target="_blank" rel="noreferrer">Source: {benefit.source.label}</a>}
               </div>
             </article>
           ))}
         </div>
 
-        <p className={styles.disclaimer}>Information is general and does not constitute tax, legal or investment advice. Eligibility and regulations may change.</p>
+        <p className={styles.disclaimer}>Official sources checked 8 December 2026. Information is general and does not constitute tax, legal or investment advice. Eligibility, taxation and regulations may change.</p>
       </div>
     </section>
   );

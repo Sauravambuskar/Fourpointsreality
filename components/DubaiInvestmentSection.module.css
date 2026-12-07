@@ -143,6 +143,20 @@
   font-size: .96rem;
 }
 
+.sourceLink {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--champagne);
+  font-size: .65rem;
+  font-weight: var(--weight-label);
+  line-height: 1.5;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.featured .sourceLink { color: rgba(29, 29, 25, .8); }
+
 .disclaimer {
   max-width: 820px;
   margin: 32px 0 0 auto;
